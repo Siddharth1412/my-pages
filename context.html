@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Context Engineering</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #211e31;
+      background-color: #f6f3eb;
+      background-image: radial-gradient(#c9c3bc 0.8px, transparent 1px);
+      background-size: 12px 12px;
+      font:
+        16px "Trebuchet MS",
+        Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1110px;
+      margin: auto;
+      padding: clamp(20px, 4vw, 54px) 20px;
+    }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #b9a4fa;
+      border: 2px solid;
+      border-radius: 22px;
+      padding: 32px clamp(22px, 4vw, 52px);
+      box-shadow: 5px 5px #262134;
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      inset-block: -140px;
+      width: 40%;
+      z-index: -1;
+      background: repeating-radial-gradient(
+        ellipse at center,
+        transparent 0 16px,
+        #9e87de 17px 18px
+      );
+      transform: rotate(-20deg);
+    }
+    h1 {
+      font:
+        900 clamp(35px, 5vw, 70px)/0.99 Arial,
+        sans-serif;
+      letter-spacing: -0.066em;
+      margin: 0;
+      max-width: 74%;
+    }
+    h1 em {
+      font-style: normal;
+      color: #38216f;
+    }
+    canvas {
+      width: 23%;
+      max-width: 184px;
+      image-rendering: pixelated;
+      position: absolute;
+      right: 5%;
+      transform: rotate(6deg);
+    }
+    .panel {
+      margin-top: 23px;
+      background: #fffdf7;
+      border: 2px solid;
+      border-radius: 19px;
+      box-shadow: 5px 5px #262134;
+      padding: clamp(20px, 3vw, 38px);
+    }
+    .meta,
+    .actions,
+    .pnav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .meta {
+      justify-content: space-between;
+    }
+    .pill,
+    .count,
+    label,
+    h3 {
+      font:
+        700 12px/1.3 ui-monospace,
+        monospace;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .pill {
+      padding: 7px 11px;
+      border: 1.5px solid;
+      border-radius: 6px;
+      background: #e1f6a0;
+    }
+    .track {
+      display: flex;
+      gap: 4px;
+      margin: 15px 0 24px;
+    }
+    .track i {
+      height: 5px;
+      flex: 1;
+      border-radius: 2px;
+      background: #e5e0e9;
+    }
+    .track .done {
+      background: #8160c7;
+    }
+    .track .current {
+      background: #302244;
+    }
+    h2{font:700 clamp(20px,2.2vw,29px)/1.32 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px;white-space:pre-line}
+    .setup {
+      white-space: pre-line;
+      font-size: 17px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .setup:empty {
+      display: none;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+    .actions {
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    textarea {
+      resize: vertical;
+      width: 100%;
+      min-height: 83px;
+      background: #f6f3fc;
+      border: 1.5px solid #9f94ad;
+      border-radius: 10px;
+      padding: 14px;
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      font: 700 15px inherit;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      background: #fffdf7;
+      color: inherit;
+      border: 1.5px solid;
+      border-radius: 9px;
+      padding: 12px 16px;
+    }
+    button:hover:enabled {
+      transform: translateY(-1px);
+    }
+    button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #713ad0;
+      outline-offset: 3px;
+    }
+    #next {
+      background: #30263e;
+      color: white;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 8px;
+      border: 1px solid #adc08e;
+    }
+    #end {
+      text-align: center;
+      padding: 48px 20px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 18px 13px;
+      }
+      .hero {
+        min-height: 144px;
+        padding: 23px 18px;
+      }
+      h1 {
+        max-width: 79%;
+        font-size: 37px;
+      }
+      canvas {
+        right: 2%;
+        width: 18%;
+      }
+      .panel {
+        padding: 18px 15px;
+      }
+      .pnav {
+        gap: 5px;
+      }
+      button {
+        padding: 10px;
+      }
+      .count {
+        font-size: 10px;
+      }
+      .actions {
+        gap: 8px;
+      }
+    }
+    #options {
+      display: grid;
+      gap: 9px;
+    }
+    #options button {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f7f3ff;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    #options b {
+      background: #e6dafc;
+      border-radius: 5px;
+      padding: 4px 8px;
+    }
+    #options button:disabled {
+      opacity: 1;
+    }
+    #options .right {
+      background: #e3f4b9;
+    }
+    #options .wrong {
+      background: #ffe1e4;
+    }
+    #feedback {
+      font-size: 14px;
+    }
+    dialog {
+      max-width: min(440px, 88vw);
+      padding: 32px;
+      text-align: center;
+      border: 2px solid;
+      border-radius: 20px;
+      background: #e2f5a8;
+      color: #30263e;
+      box-shadow: 7px 7px #30263e;
+    }
+    dialog::backdrop {
+      background: #241832aa;
+    }
+    .spark {
+      font-size: 38px;
+      color: #7153b7;
+      margin-bottom: 10px;
+    }
+    button {
+      min-height: 46px;
+    }
+    #options button {
+      line-height: 1.45;
+    }
+    #options b {
+      flex: none;
+    }
+    .panel,
+    .scroll {
+      min-width: 0;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 12px;
+      }
+      .hero {
+        min-height: 90px;
+        padding: 15px 18px;
+      }
+      h1 {
+        font-size: clamp(27px, 7vw, 39px);
+      }
+      .panel {
+        margin-top: 14px;
+        overflow-wrap: anywhere;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .pnav {
+        display: flex;
+      }
+      .pnav button {
+        flex: 1;
+      }
+      #options button {
+        font-size: 16px;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+  <main>
+    <header class="hero">
+      <h1>Do you know<br /><em>context engineering?</em></h1>
+      <canvas aria-hidden="true" width="104" height="88"></canvas>
+    </header>
+    <section class="panel" id="play">
+      <div class="meta">
+        <span class="pill" id="kind"></span
+        ><span class="count" id="counter"></span>
+      </div>
+      <div class="track" aria-hidden="true"></div>
+      <div class="setup" id="setup"></div>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="options" role="group" aria-labelledby="question"></div>
+      <p id="feedback" role="status"></p>
+      <div class="actions">
+        <div class="pnav">
+          <button id="prev" aria-label="Previous question">← Back</button
+          ><button id="next"></button>
+        </div>
+      </div>
+    </section>
+    <section id="end" class="panel" hidden>
+      <h2 tabindex="-1" id="finish">Round complete!</h2>
+      <p id="summary"></p>
+    </section>
+  </main>
+  <script>
+    const bank = [
+      {
+        q: "Many AI teams assume that larger context windows automatically lead to better agent performance. Based on the concept of context rot, why might an agent with a 1-million-token context perform worse than an agent with a much smaller, carefully managed context?",
+        a: "<p>A larger context window allows an AI agent to retain more information, but it also increases the likelihood of context rot, where irrelevant, outdated, or low-quality information accumulates over time. As the context grows:</p><p>Important information becomes harder to prioritize.</p><p>The model may rely on stale instructions or assumptions.</p><p>Noise increases, making it difficult to identify relevant signals.</p><p>Reasoning quality degrades as attention is spread across too much information.</p><p>For example, a support agent with months of conversation history may reference an outdated policy instead of the latest one. A smaller, curated context containing only the current policy and relevant customer details would likely produce a more accurate response.</p>",
+      },
+      {
+        q: "An AI agent receives information from user messages, retrieved documents, memory stores, and external tools. How would you determine whether an incorrect answer resulted from context poisoning, context confusion, or context clash? What indicators would help distinguish between them?",
+        a: '<div class="scroll"><table><tr><th>Failure Mode</th><th>Indicators</th><th>Example</th></tr><tr><td>Context Poisoning</td><td>Incorrect information is consistently treated as fact</td><td>An outdated document states a product costs $100, and the agent repeatedly uses this price despite newer data existing</td></tr><tr><td>Context Confusion</td><td>Agent selects the wrong tool, source, or workflow</td><td>Agent uses an old knowledge-base search tool instead of querying the live database</td></tr><tr><td>Context Clash</td><td>Multiple sources provide conflicting information and the agent cannot reconcile them</td><td>One document says the deadline is December 15 and another says December 20</td></tr></table></div><p>To diagnose the issue:</p><p>Trace every source used by the agent.</p><p>Identify where the incorrect information originated.</p><p>Check whether the issue stems from bad data (poisoning), wrong source/tool selection (confusion), or conflicting information (clash).</p>',
+      },
+      {
+        q: "Suppose a customer-support agent maintains the complete conversation history of every ticket it has handled during the day. Explain how context distraction could affect its accuracy, and propose a strategy to retain important information without overwhelming the model.",
+        a: "<p>Context distraction occurs when too much irrelevant information competes for the model&#x27;s attention.</p><p>In this scenario:</p><p>The agent may reference details from unrelated customers.</p><p>It may focus on older resolved issues instead of the current ticket.</p><p>Response quality and reasoning speed can decline.</p><p>Recommended strategy:</p><p>Keep only the active ticket&#x27;s conversation.</p><p>Summarize completed interactions into concise notes.</p><p>Maintain structured memory containing:</p><p>Customer name</p><p>Issue type</p><p>Resolution status</p><p>Key decisions</p><p>For example, instead of storing 200 messages, retain:</p><p>&quot;Customer requested refund. Verification completed. Refund approved on Dec 3. Awaiting confirmation.&quot;</p><p>This preserves essential information while eliminating distractions.</p>",
+      },
+      {
+        q: "A software-development agent has access to 20 tools, including code search, documentation retrieval, issue tracking, testing, deployment, and monitoring systems. Why can increasing the number of available tools reduce accuracy, and how can context engineering improve tool selection and reasoning quality?",
+        a: "<p>More tools increase the complexity of decision-making.</p><p>Potential problems include:</p><p>Selecting the wrong tool.</p><p>Combining outputs from incompatible tools.</p><p>Spending context on tool descriptions instead of solving the task.</p><p>Generating conflicting recommendations.</p><p>For example: A bug investigation agent may pull data from:</p><p>GitHub Issues</p><p>Jenkins logs</p><p>Production monitoring</p><p>Documentation</p><p>If it queries all tools without prioritization, the context becomes cluttered.</p><p>Context engineering solutions:</p><p>Curate tool access by role and task.</p><p>Validate tool outputs before adding them to context.</p><p>Compact tool results into summaries.</p><p>Prune unnecessary tool descriptions and outputs.</p><p>A coding agent fixing production errors may only need monitoring data and recent commits rather than all 20 tools.</p>",
+      },
+      {
+        q: "The video recommends four context-engineering techniques: Validate, Compact, Curate, and Prune. If you were designing an AI agent for handling insurance claims or loan applications, how would you apply each of these techniques to improve reliability and reduce errors?",
+        a: '<div class="scroll"><table><tr><th>Technique</th><th>Insurance Claims Example</th><th>Loan Approval Example</th></tr><tr><td>Validate</td><td>Verify claim documents against policy records</td><td>Verify income, credit score, and identity documents</td></tr><tr><td>Compact</td><td>Summarize a 50-page claim file into key facts and evidence</td><td>Summarize applicant financial history and risk indicators</td></tr><tr><td>Curate</td><td>Include only relevant policies and claim history</td><td>Include only required lending rules and applicant records</td></tr><tr><td>Prune</td><td>Remove duplicate reports and resolved investigation notes</td><td>Remove outdated applications and old eligibility checks</td></tr></table></div><p>Benefits:</p><p>Faster reasoning</p><p>Reduced hallucinations</p><p>Better compliance</p><p>Improved consistency across decisions</p>',
+      },
+      {
+        q: "An AI research assistant receives:\nA project brief written three months ago\nA recent email updating requirements\nOutdated meeting notes\nResults from multiple search tools\nThe assistant recommends the old requirements instead of the latest update.\nWhich context failure modes are involved?",
+        a: '<p>1. Context Poisoning</p><p>Outdated meeting notes and project brief are still treated as valid information.</p><p>Old content influences decisions even though newer data exists.</p><p>2. Context Clash</p><p>The project brief and recent email contain conflicting requirements.</p><p>The model is unable to determine which source should take precedence.</p><p>3. Context Distraction</p><p>Excessive historical information diverts attention from the most recent update.</p><p>The latest email becomes one among many competing pieces of information.</p><p>4. Context Confusion (Possible)</p><p>If the assistant retrieved outdated documents instead of prioritizing the latest email, poor source selection contributed to the failure.</p><p>Recommended Context Engineering Fixes</p><div class="scroll"><table><tr><th>Fix</th><th>Action</th></tr><tr><td>Validate</td><td>Mark the latest email as the authoritative source</td></tr><tr><td>Compact</td><td>Summarize project history while preserving only critical updates</td></tr><tr><td>Curate</td><td>Include only active requirements and current documentation</td></tr><tr><td>Prune</td><td>Remove obsolete meeting notes and superseded project briefs</td></tr></table></div>',
+      },
+      {
+        title: "Prioritization Challenge",
+        q: "An AI agent receives the following inputs:\nUser query\nCompany policy document\nHistorical chat history\nRetrieved web search results\nTool outputs\nIf the context window is reaching its limit, what criteria should the agent use to decide which information to retain and which information to discard?",
+        a: "<p>Keep the user\u2019s current request and any applicable policy constraints. Rank the remaining material by relevance, authority, freshness, and whether it adds evidence the answer needs. Keep current, verified tool results that bear on the request. Summarize relevant history and drop duplicate or unrelated search results.</p>",
+        suggested: true,
+      },
+      {
+        title: "Diagnosing Performance Degradation",
+        q: "An AI agent performs accurately at the beginning of a session but starts making inconsistent decisions after 50 interactions, even though no new tools or data sources have been added.\nWhich context engineering failure is most likely occurring, and what evidence would you look for to confirm your diagnosis?",
+        a: "<p>Context rot is a likely cause. Inspect the accumulated conversation for stale assumptions, repeated errors, and unrelated exchanges. Run the same question with the same tools and a shorter, validated history. More consistent decisions would support that diagnosis.</p>",
+        suggested: true,
+      },
+      {
+        title: "Authority Ranking",
+        q: "An AI hiring assistant receives three sources of information:\nAn HR policy document updated yesterday\nA manager's email from last month\nA job description from six months ago\nHow should the agent rank these sources when conflicting instructions exist, and why?",
+        a: "<p>For an HR rule, prioritize the current approved policy. Use the manager\u2019s email for team-specific details and the job description for role requirements where they agree with policy. Check authority and scope as well as date. If an apparent exception is unverified, flag the conflict.</p>",
+        suggested: true,
+      },
+      {
+        title: "Memory Design",
+        q: "Suppose you are designing a long-running sales assistant that interacts with customers for several weeks.\nWhich information should be stored permanently, which should be summarized, and which should be discarded? Explain your reasoning.",
+        a: "<p>Keep durable customer preferences, agreed commitments, and account facts that the assistant is permitted to retain. Summarize meetings into decisions, owners, and next steps. Discard duplicates, small talk, and superseded details. Recheck changing facts and follow retention limits.</p>",
+        suggested: true,
+      },
+      {
+        title: "Tool Selection Strategy",
+        q: "An AI agent has access to:\nInternal knowledge base\nCRM system\nInternet search\nFinancial database\nA user asks for the latest status of a customer account.\nWhich tools should the agent prioritize, and what risks arise if it consults every available tool before responding?",
+        a: "<p>Start with the CRM account record and check its update time. Query the financial database if the requested status depends on invoices or payments. Searching every tool adds delay and can introduce stale or unrelated results that compete with the account record.</p>",
+        suggested: true,
+      },
+      {
+        title: "Context Window Optimization",
+        q: "Two AI agents receive the same task:\nAgent A\nReceives 200 pages of raw documents\nAgent B\nReceives a 10-page validated summary of the same documents\nWhy might Agent B outperform Agent A despite having significantly less context?",
+        a: "<p>Agent B can focus on verified facts that directly support the task. The summary reduces duplication and the chance of retrieving an irrelevant passage. Its advantage depends on preserving important details, exceptions, and links back to the evidence.</p>",
+        suggested: true,
+      },
+      {
+        title: "Root Cause Analysis",
+        q: "A support agent repeatedly gives incorrect warranty information. Investigation reveals that the incorrect information originated from a single outdated document that keeps appearing in retrieval results.\nWhat specific context engineering problem is occurring, and why might simply increasing the context window fail to solve it?",
+        a: "<p>This is context poisoning. The retrieved document repeatedly supplies a false premise. A larger window can still contain that same source. Mark it as superseded, update retrieval to favor the current warranty policy, and check the answer against it.</p>",
+        suggested: true,
+      },
+      {
+        title: "Multi-Agent Systems",
+        q: "In a system where multiple AI agents collaborate on a task, each agent passes information to the next agent.\nHow can context poisoning spread through the system, and what safeguards should be implemented between agents?",
+        a: "<p>An agent can pass a false claim along in a summary. Later agents may treat it as verified and repeat it. Pass source references, dates, and verification status with claims. Check consequential claims against authoritative records before the next agent uses them.</p>",
+        suggested: true,
+      },
+      {
+        title: "Change Management Scenario",
+        q: "A company updates its travel reimbursement policy.\nWhat context engineering mechanisms should be implemented to ensure agents stop relying on the previous policy as quickly as possible?",
+        a: "<p>Give the new policy an effective date and version. Mark the prior policy as superseded, update retrieval indexes, and refresh cached summaries and agent memory. Test questions about travel before and after the effective date to check that the appropriate version is used.</p>",
+        suggested: true,
+      },
+      {
+        title: "Measuring Success",
+        q: "After implementing Validate, Compact, Curate, and Prune, how would you measure whether your context engineering strategy has actually improved agent performance?\nConsider metrics related to:\nAccuracy\nResponse quality\nTool usage\nProcessing efficiency",
+        a: "<p>Run the same representative tasks before and after the change. Compare factual accuracy, completeness, conflicting or unsupported claims, and correct tool selection. Track unnecessary calls, input tokens, and response time. Include cases where a rare detail matters to check for over-pruning.</p>",
+        suggested: true,
+      },
+      {
+        title: "Trade-Off Analysis",
+        q: "An AI engineer proposes two solutions:\nApproach A: Increase the context window from 128K to 1M tokens.\nApproach B: Keep the 128K window but introduce aggressive validation, summarization, and pruning.\nUnder what circumstances would Approach B produce better outcomes than Approach A, and what does this reveal about the relationship between context quantity and context quality?",
+        a: "<p>Approach B is likely to help when the relevant evidence fits in 128K and the extra material is repetitive, stale, or conflicting. Check that summaries preserve exceptions and dependencies. Approach A can help when the task genuinely requires more than 128K of distinct relevant evidence. Capacity helps when the information kept is useful.</p>",
+        suggested: true,
+      },
+    ];
+    const $ = (id) => document.getElementById(id);
+    const options = [
+      [
+        "Stale or irrelevant material competes with current evidence and can steer the agent toward an outdated answer.",
+        "A larger window automatically assigns equal authority to every document, regardless of the instructions.",
+        "A smaller window improves accuracy mainly by forcing the agent to use its training knowledge.",
+      ],
+      [
+        "Trace the error to a false premise, a wrong tool or source choice, or a conflict between sources, respectively.",
+        "Classify the failure by when it appeared: retrieval means poisoning, reasoning means confusion, and generation means clash.",
+        "Count the sources: one suggests poisoning, two suggest confusion, and three or more suggest clash.",
+      ],
+      [
+        "Keep the active ticket in focus and summarize each resolved ticket separately with its key decisions.",
+        "Summarize the entire day into one customer history and retrieve that summary for every ticket.",
+        "Keep the most recent messages across all tickets so that newer details always take priority.",
+      ],
+      [
+        "Limit tools by task and role, validate their outputs, and keep only evidence relevant to the investigation.",
+        "Run every tool and use the most frequent recommendation as the deciding signal.",
+        "Use the tool with the shortest description first and accept its output if it fits the window.",
+      ],
+      [
+        "Verify records, summarize key evidence, select applicable rules, and remove obsolete material.",
+        "Verify file formats, shorten every file equally, select the longest policy, and remove exceptions.",
+        "Verify the newest upload, summarize only its conclusion, include all policies, and delete older evidence by date.",
+      ],
+      [
+        "Poisoning, clash, and distraction are present. Confusion may also apply if the assistant chose the wrong source.",
+        "Only confusion is present. The assistant can resolve the issue by searching the same sources again.",
+        "Only distraction is present. Shortening all inputs equally would establish which requirement takes precedence.",
+      ],
+      [
+        "Keep the request, applicable rules, and relevant verified evidence. Remove duplicates and stale details first.",
+        "Keep the newest inputs first, even when older policies still govern the request.",
+        "Give each input type the same token budget and truncate everything beyond that limit.",
+      ],
+      [
+        "Suspect context rot. Compare the full history with a curated history on the same task and inspect stale assumptions.",
+        "Suspect a missing tool. Add a new search source and compare the length of the answers.",
+        "Suspect a window that is too small. Confirm the diagnosis solely by counting the interactions.",
+      ],
+      [
+        "Use approved HR policy for policy decisions, check the scope of the other records, and flag unresolved conflicts.",
+        "Follow the manager\u2019s email for all conflicts because it addresses the team most directly.",
+        "Use whichever two sources agree because consensus should outweigh a single updated policy.",
+      ],
+      [
+        "Retain permitted durable facts and commitments, summarize decisions and next steps, and discard duplicate chatter.",
+        "Keep only the latest conversation and infer earlier agreements from the customer\u2019s current request.",
+        "Keep every exchange permanently and rank each by message length when a customer returns.",
+      ],
+      [
+        "Start with the current CRM record and use a financial lookup when needed. Extra tools can add stale or irrelevant evidence.",
+        "Start with internet search because public sources are likely to reflect the latest account activity.",
+        "Query all four tools and average their results to resolve conflicting account updates.",
+      ],
+      [
+        "A validated summary can preserve decisive facts and exceptions while removing material that competes for attention.",
+        "A shorter summary performs better because it allows the model to ignore source authority.",
+        "A summary is preferable whenever it reduces token count, even if it drops relevant exceptions.",
+      ],
+      [
+        "An obsolete source is poisoning retrieval. A larger window can still include and reinforce the same false premise.",
+        "This is mainly a capacity issue. A wider window makes the newest warranty policy authoritative.",
+        "This is mainly a clash. Repeated retrieval of one document establishes that two policies disagree.",
+      ],
+      [
+        "A false claim can pass between agents as fact. Carry source references and verification status and recheck critical claims.",
+        "Ask each agent to paraphrase its input so that any errors disappear before the next handoff.",
+        "Treat agreement among downstream agents as confirmation, even when they all relied on one summary.",
+      ],
+      [
+        "Version the policies, mark the old one superseded, refresh retrieval and caches, and test effective-date cases.",
+        "Add the new policy to the index and rely on semantic similarity to select it over the earlier version.",
+        "Replace the policy in the shared folder and assume previously cached summaries update automatically.",
+      ],
+      [
+        "Compare matched tasks before and after, tracking accuracy, answer quality, tool calls, tokens, and latency.",
+        "Track average response time and token savings, then use those improvements as evidence of accuracy.",
+        "Count tool calls and retained documents, and reward the configuration that uses the most evidence.",
+      ],
+      [
+        "Choose B when relevant evidence fits in 128K and noise dominates. Preserve exceptions and test for lost evidence.",
+        "Choose B whenever it uses fewer tokens, even if decisions require details that the summary removes.",
+        "Choose B only when the source documents already agree, since validation cannot help resolve conflicts.",
+      ],
+    ];
+    function shuffle(array) {
+      const result = [...array];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+    let round = [],
+      pos = 0;
+    function start() {
+      const previous = new Set(round.map((r) => r.id));
+      round = shuffle(bank.map((_, i) => i).filter((i) => !previous.has(i)))
+        .slice(0, 4)
+        .map((id) => ({ id, order: shuffle([0, 1, 2]), choice: null }));
+      pos = 0;
+      $("prev").hidden = false;
+      $("end").hidden = true;
+      $("play").hidden = false;
+      draw();
+    }
+    function score() {
+      return round.filter((r) => r.choice === 0).length;
+    }
+    function draw(focus = false) {
+      const r = round[pos],
+        item = bank[r.id];
+      $("setup").textContent = "";
+      $("question").textContent = item.q;
+      $("kind").textContent = score() + " correct · Goal 3";
+      $("counter").textContent = "Question " + (pos + 1) + " / " + round.length;
+      document.querySelector(".track").innerHTML = round
+        .map(
+          (_, i) =>
+            '<i class="' +
+            (i === pos ? "current" : i < pos ? "done" : "") +
+            '"></i>',
+        )
+        .join("");
+      const locked = r.choice !== null;
+      $("options").replaceChildren();
+      r.order.forEach((choice, i) => {
+        const btn = document.createElement("button"),
+          letter = document.createElement("b");
+        letter.textContent = "ABC"[i];
+        btn.append(letter, document.createTextNode(options[r.id][choice]));
+        btn.disabled = locked;
+        if (locked && choice === 0) btn.className = "right";
+        else if (r.choice === choice) btn.className = "wrong";
+        btn.onclick = () => {
+          if (r.choice !== null) return;
+          r.choice = choice;
+          draw();
+          showResultIfComplete();
+        };
+        $("options").append(btn);
+      });
+      $("feedback").textContent =
+        r.choice === 0
+          ? "Correct! +1 point."
+          : r.choice !== null
+            ? "Incorrect. Correct answer: " + "ABC"[r.order.indexOf(0)] + "."
+            : "Choose one answer.";
+      $("next").hidden = pos === round.length - 1;
+      $("prev").disabled = pos === 0;
+      $("next").disabled = !locked;
+      $("next").textContent = pos === round.length - 1 ? "Finish ✓" : "Next →";
+      if (focus) {
+        $("question").focus({ preventScroll: true });
+        $("play").scrollIntoView({ block: "start" });
+      }
+    }
+    $("prev").onclick = () => {
+      if (pos) {
+        pos--;
+        draw(true);
+      }
+    };
+    function showResultIfComplete() {
+      if (!$("end").hidden || !round.every((item) => item.choice !== null))
+        return;
+      const correct = score();
+      $("finish").textContent =
+        correct >= 3
+          ? "Congratulations, you have cracked this booth!"
+          : "You did not pass this booth.";
+      $("summary").textContent = correct + " of " + round.length + " correct.";
+      $("end").hidden = false;
+      $("next").hidden = true;
+      $("prev").hidden = true;
+      $("finish").focus();
+    }
+    $("next").onclick = () => {
+      if (pos < round.length - 1) {
+        pos++;
+        draw(true);
+      }
+    };
+    const c = document.querySelector("canvas").getContext("2d");
+    function box(x, y, w, h, color) {
+      c.fillStyle = color;
+      c.fillRect(x, y, w, h);
+    }
+    function star(x, y, size, color) {
+      box(x + size, y, size, size * 3, color);
+      box(x, y + size, size * 3, size, color);
+    }
+    // Pixel-art terminal sticker with a smiling screen and a stepped drop shadow.
+    box(21, 27, 69, 48, "#483364");
+    box(15, 20, 69, 48, "#251e37");
+    box(10, 25, 79, 38, "#251e37");
+    box(15, 25, 69, 38, "#dcf89d");
+    box(19, 29, 61, 29, "#312742");
+    box(30, 35, 5, 8, "#dcf89d");
+    box(61, 35, 5, 8, "#dcf89d");
+    box(41, 46, 4, 4, "#dcf89d");
+    box(55, 46, 4, 4, "#dcf89d");
+    box(45, 50, 10, 3, "#dcf89d");
+    box(31, 45, 5, 3, "#e5a3d4");
+    box(64, 45, 5, 3, "#e5a3d4");
+    box(44, 68, 12, 6, "#251e37");
+    box(34, 74, 32, 5, "#251e37");
+    star(3, 4, 4, "#fff6dc");
+    star(85, 7, 3, "#392852");
+    star(92, 66, 3, "#fff6dc");
+    start();
+  </script>
+</html>

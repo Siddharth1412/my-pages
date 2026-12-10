@@ -1,0 +1,236 @@
+\<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward Deployed Engineer (FDE) | RapidX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211e31;background-color:#f6f3eb;background-image:radial-gradient(#c9c3bc .8px,transparent 1px);background-size:12px 12px;font:16px "Trebuchet MS",Arial,sans-serif}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,54px) 20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#b9a4fa;border:2px solid;border-radius:22px;padding:32px clamp(22px,4vw,52px);box-shadow:5px 5px #262134;min-height:190px;display:flex;align-items:center}.hero:after{content:'';position:absolute;right:-40px;inset-block:-140px;width:40%;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 16px,#9e87de 17px 18px);transform:rotate(-20deg)}h1{font:900 clamp(35px,5vw,70px)/.99 Arial,sans-serif;letter-spacing:-.066em;margin:0;max-width:74%}h1 em{font-style:normal;color:#38216f}canvas{width:23%;max-width:184px;image-rendering:pixelated;position:absolute;right:5%;transform:rotate(6deg)}.panel{margin-top:23px;background:#fffdf7;border:2px solid;border-radius:19px;box-shadow:5px 5px #262134;padding:clamp(20px,3vw,38px)}.meta,.actions,.pnav{display:flex;align-items:center;gap:12px}.meta{justify-content:space-between}.pill,.count,label,h3{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}.pill{padding:7px 11px;border:1.5px solid;border-radius:6px;background:#e1f6a0}.track{display:flex;gap:4px;margin:15px 0 24px}.track i{height:5px;flex:1;border-radius:2px;background:#e5e0e9}.track .done{background:#8160c7}.track .current{background:#302244}h2{font:700 clamp(20px,2.2vw,29px)/1.32 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px}.setup{white-space:pre-line;font-size:17px;line-height:1.55;margin-bottom:14px}.setup:empty{display:none}label{display:block;margin:8px 0}.actions{justify-content:space-between;flex-wrap:wrap;margin-top:18px}textarea{resize:vertical;width:100%;min-height:83px;background:#f6f3fc;border:1.5px solid #9f94ad;border-radius:10px;padding:14px;font:inherit;color:inherit}button{cursor:pointer;font:700 15px inherit;font-family:inherit;font-size:15px;font-weight:bold;background:#fffdf7;color:inherit;border:1.5px solid;border-radius:9px;padding:12px 16px}button:hover:enabled{transform:translateY(-1px)}button:disabled{opacity:.35;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #713ad0;outline-offset:3px}#next,#again{background:#30263e;color:white}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border:1px solid #adc08e}#end{text-align:center;padding:48px 20px}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 13px}.hero{min-height:144px;padding:23px 18px}h1{max-width:79%;font-size:37px}canvas{right:2%;width:18%}.panel{padding:18px 15px}.pnav{gap:5px}button{padding:10px}.count{font-size:10px}.actions{gap:8px}}
+#options{display:grid;gap:9px}#options button{text-align:left;display:flex;align-items:center;gap:12px;background:#f7f3ff;font-weight:500;line-height:1.4}#options b{background:#e6dafc;border-radius:5px;padding:4px 8px}#options button:disabled{opacity:1}#options .right{background:#e3f4b9}#options .wrong{background:#ffe1e4}#feedback{font-size:14px}dialog{max-width:min(440px,88vw);padding:32px;text-align:center;border:2px solid;border-radius:20px;background:#e2f5a8;color:#30263e;box-shadow:7px 7px #30263e}dialog::backdrop{background:#241832aa}.spark{font-size:38px;color:#7153b7;margin-bottom:10px}#reading{max-width:78ch;margin-inline:auto}#reading p{line-height:1.55}#reading h3{font:700 19px/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:22px 0 4px}#reading h3+p{margin-top:5px}#reading a{color:#513686}#reading footer{border-top:1px solid #c8bce0;margin-top:22px}#begin{background:#30263e;color:white}button{min-height:44px}@media(max-width:600px){#begin{width:100%}.actions{display:grid;grid-template-columns:1fr}.pnav{display:grid;grid-template-columns:1fr 1fr}#options button{font-size:16px;line-height:1.45}.panel{overflow-wrap:anywhere}dialog{margin:auto}} #reading{max-width:100%;margin:20px auto 0}#reading img{display:block;width:100%;height:auto;background:white;margin-bottom:10px;border:1px solid #b7aeca;border-radius:8px}#reading a{display:inline-flex;align-items:center;min-height:44px} @media(max-width:600px){#reading{margin-left:-8px;margin-right:-8px;max-width:none}} 
+#reading{max-width:82ch;margin:20px auto 0;padding:0 2px}
+#reading .lead{font:700 clamp(20px,2.5vw,27px)/1.4 Arial,sans-serif;color:#38216f}
+#reading h2{margin-top:30px;margin-bottom:10px;color:#38216f}
+#reading h3{margin-top:19px}
+#reading p,#reading li{line-height:1.65}
+#reading ol,#reading ul{padding-left:24px}
+#reading li{margin:8px 0}
+#reading blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid #8160c7;background:#f3eefc;border-radius:8px;font-weight:700;color:#38216f}
+#begin{margin:20px 0 5px}
+#play{scroll-margin-top:16px}
+@media(max-width:600px){#reading{margin-left:0;margin-right:0;max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Explore<br><em>Forward Deployed Engineers</em></h1><canvas aria-hidden="true" width="104" height="88"></canvas></header>
+<article aria-label="Forward Deployed Engineer learning content" id="reading" tabindex="-1">
+<div class="intro-copy">
+<p class="lead">The capability was never the problem. The accountability was.</p>
+<p>In most enterprise AI programs, nobody owns the path from prototype to production. AI engineering hands off to IT. IT hands off to security. Security sends it back.</p>
+<p>A few months later, the MVP is still not live and the business sponsor has moved on. The pilot that was supposed to prove value in ninety days becomes a twelve-month backlog item. Budgets get questioned. Confidence erodes. The organization concludes that AI is harder than expected.</p>
+<p>The Forward Deployed Engineer is the role built to fix that. The philosophy is simple:</p>
+<blockquote>"Prove the MVP. Package the Playbook. Transfer the Capability."</blockquote>
+</div>
+<h2>One Role. One Mandate. One Outcome.</h2>
+<p>A Forward Deployed Engineer, or FDE, is a highly strategic, hands-on technical builder who works with the business, owns the path from problem to production, and does not leave until the system is live and delivering measurable value.</p>
+<p>They are not pre-sales. They are not consultants. They are not backend engineers who only write code.</p>
+<p>They sit at the intersection of three capabilities that enterprise AI programs almost never find in one person.</p>
+<h3>1. Business &amp; Domain Understanding</h3>
+<p>The FDE engages stakeholders, maps workflows, identifies decision bottlenecks, and determines where AI can create measurable value. They start with business workflows, not the model.</p>
+<h3>2. Solution Architecture</h3>
+<p>The FDE translates business needs into a problem statement, ROI model, success metrics, and end-to-end design. They define what success looks like before the build begins.</p>
+<h3>3. Hands-On Development</h3>
+<p>The FDE builds the MVP against real production conditions, partners with IT, security, and data teams, deploys to production, and documents the playbook for scale.</p>
+<p>Most enterprise AI programs split these three capabilities across three teams with three reporting lines and no single owner accountable for the outcome. That is why the path from problem to production takes so long. That is why so many MVPs never ship. That is the ownership gap. The FDE closes it.</p>
+<h2>Start with the Business Workflow. Not the Tools.</h2>
+<p>The Forward Deployed Engineer does not begin with model selection or platform evaluation. They begin with questions like:</p>
+<ul>
+<li>What process is the business workflow?</li>
+<li>Where are the delays, errors, and rework?</li>
+<li>What data is needed?</li>
+<li>What business outcome will prove success?</li>
+</ul>
+<p>That is where AI starts becoming operational. It is also where many enterprise AI programs skip ahead too fast. They automate before they understand the workflow. They deploy before they understand the risk.</p>
+<p>The Forward Deployed Engineer slows down at exactly the right moment so that everything downstream moves faster.</p>
+<h2>Prove the MVP. Package the Playbook. Transfer the Capability.</h2>
+<p>That three-step principle is the Forward Deployed Engineer mandate. It is also what separates AI pilots from production AI.</p>
+<h3>Phase I: MVP Beachhead — Prove the MVP</h3>
+<ul>
+<li>One FDE</li>
+<li>One use case</li>
+<li>One team</li>
+<li>Measurable ROI</li>
+<li>Sixty to ninety days</li>
+</ul>
+<p>The first mission is not scale. The first mission is proof.</p>
+<p>Then comes the <strong>adoption gate</strong>: Did Phase I prove measurable value? If yes, Phase II unlocks. If no, the organization pivots or sustains. It does not scale a pattern that has not proven itself. This discipline matters because many AI programs scale enthusiasm before they scale evidence.</p>
+<h3>Phase II: Scale the Pattern — Package the Playbook</h3>
+<p>The model shifts from a solo Forward Deployed Engineer to a pod:</p>
+<ul>
+<li>One Lead Forward Deployed Engineer</li>
+<li>Two Forward Deployed Engineers</li>
+<li>Phase I playbook reused across departments</li>
+<li>Cumulative ROI tracked centrally</li>
+</ul>
+<p>This is where reinforcements arrive. The MVP is secured. The pattern is proven. The playbook becomes the scaling asset. Each new use case becomes faster and cheaper than the last because the organization is no longer starting from scratch.</p>
+<h3>Phase III: Enterprise Scale — Transfer the Capability</h3>
+<p>The model becomes multi-pod:</p>
+<ul>
+<li>A Principal Forward Deployed Engineer owns architecture consistency</li>
+<li>Multiple pods run in parallel</li>
+<li>Internal capability transfer becomes the goal</li>
+</ul>
+<p>At this stage, the mission changes. It is no longer just delivery. It is capability transfer.</p>
+<p>The best Forward Deployed Engineer model does not create permanent dependency. It helps the enterprise build enough internal capability that FDE dependency decreases over time.</p>
+<blockquote>"The FDE is the catalyst. Internal capability is the destination."</blockquote>
+<p>While FDE hiring is accelerating, the larger prize is internal capability. The measure of Phase III success is not how many pods are running. It is how few FDEs the enterprise still needs. A company may bring in a few embedded vendor engineers, but it will need many more internal people building, operating, and governing AI workflows across the business.</p>
+<h2>What This Means for Enterprise Leaders</h2>
+<p>If your organization is struggling to move AI from pilot to production, the Forward Deployed Engineer model offers a useful diagnostic. Ask five questions:</p>
+<ol>
+<li>Who owns the path from business problem to production deployment?</li>
+<li>Who is accountable if the MVP does not ship?</li>
+<li>Who validates technical feasibility before the build begins?</li>
+<li>Who defines success metrics before the demo?</li>
+<li>Who owns the handoff from deployment to operations?</li>
+</ol>
+<p>If the answer to most of those questions is "nobody" or "it depends," your organization has an ownership gap, not a technology gap. The Forward Deployed Engineer model solves that ownership gap by design.</p>
+<h2>Closing Thought</h2>
+<p>Which part of your AI program has the clearest ownership gap right now?</p>
+<ul>
+<li>Problem definition?</li>
+<li>Technical feasibility?</li>
+<li>Production deployment?</li>
+<li>Operational handoff?</li>
+</ul>
+</article>
+<button id="begin" type="button">Start the challenge →</button>
+<section class="panel" hidden="" id="play"><div class="meta"><span class="pill" id="kind"></span><span class="count" id="counter"></span></div><div aria-hidden="true" class="track"></div><div class="setup" id="setup"></div><h2 id="question" tabindex="-1"></h2><div aria-labelledby="question" id="options" role="group"></div><p id="feedback" role="status"></p><div class="actions"><div class="pnav"><button aria-label="Previous question" id="prev">← Back</button><button id="next"></button></div></div></section>
+<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p><button id="again">Back to content ↑</button></section>
+</main>
+<script>
+const bank=[
+{"setup":"Set 1 – Business Workflow Discovery","q":"A company wants an AI tool to reduce delays in customer onboarding. What should the FDE do before selecting an AI model?","options":["Compare popular AI models","Map the current onboarding workflow and find where delays happen","Start building a chatbot","Ask IT to purchase more servers"],"correct":1,"why":"The article says an FDE starts with the business workflow, not with model selection."},
+{"setup":"Set 1 – Business Workflow Discovery","q":"During discovery, employees say that the same customer details are entered into three systems. What should the FDE investigate?","options":["Only the screen design","Where the repeated data entry happens and which systems are involved","Which AI model has the largest context window","How to remove all approval steps"],"correct":1,"why":"The FDE maps the process and identifies rework, delays, and systems involved."},
+{"setup":"Set 1 – Business Workflow Discovery","q":"A business sponsor says, \"We need AI because our competitors are using it.\" What is the best response from an FDE?","options":["Choose an AI model immediately","Ask which business process needs improvement and how success will be measured","Promise that AI will reduce all costs","Build a general-purpose chatbot"],"correct":1,"why":"A useful AI project starts with a clear business problem and a measurable outcome."},
+{"setup":"Set 1 – Business Workflow Discovery","q":"A team has automated a process but cannot explain whether it improved the business. What was most likely missed?","options":["A modern user interface","A clear success measure defined before the build","A larger development team","A longer project name"],"correct":1,"why":"The article stresses defining success metrics before building."},
+{"setup":"Set 2 – Ownership from Problem to Production","q":"An AI pilot is passed between Engineering, IT, and Security. Each team waits for another team to act. What gap does this show?","options":["A user interface gap","An ownership gap","A hardware gap","A training data gap"],"correct":1,"why":"The article describes an ownership gap when no one owns the path from problem to production."},
+{"setup":"Set 2 – Ownership from Problem to Production","q":"Who should remain accountable for moving the solution from the business problem to a live, valuable system in the FDE model?","options":["Only the sales team","The Forward Deployed Engineer working across teams","Only the end users","Only the model provider"],"correct":1,"why":"The FDE connects business understanding, solution architecture, hands-on development, and deployment."},
+{"setup":"Set 2 – Ownership from Problem to Production","q":"The FDE has built the solution, but Security has not reviewed the data access. What should happen?","options":["Deploy now and review later","Work with Security to address the risk before production use","Disable access controls","Ask users to share passwords"],"correct":1,"why":"The article says FDEs partner with IT, Security, and Data teams and build against real production conditions."},
+{"setup":"Set 2 – Ownership from Problem to Production","q":"A pilot is technically successful, but no one is responsible for operating it after launch. What should the team clarify?","options":["The font and colour choices","Operational ownership and the handoff to the teams who will run it","The number of slides in the demo","The developer's preferred IDE"],"correct":1,"why":"Moving to production requires clear ownership beyond a successful demo."},
+{"setup":"Set 3 – MVP and Proof of Value","q":"According to the article, what is the main purpose of the first MVP phase?","options":["Automate every department","Prove one focused use case can deliver measurable value","Replace all existing systems","Build a platform for every possible future need"],"correct":1,"why":"Phase I is about proving the MVP, not scaling everything immediately."},
+{"setup":"Set 3 – MVP and Proof of Value","q":"Which project scope best matches the article's Phase I approach?","options":["Many teams, many use cases, no deadline","One FDE, one use case, one team, and measurable ROI","A company-wide rollout before testing","A long research project with no business owner"],"correct":1,"why":"The article describes Phase I with one FDE, one use case, one team, and measurable ROI."},
+{"setup":"Set 3 – MVP and Proof of Value","q":"A pilot works, but the team has not measured its impact on time, cost, or quality. Can it be considered proven?","options":["Yes, if the demo looked good","No, the business value still needs to be measured","Yes, if the model is new","No, because every pilot must use multiple models"],"correct":1,"why":"The article makes measurable ROI part of proving the MVP."},
+{"setup":"Set 3 – MVP and Proof of Value","q":"The team has 90 days for a pilot. What should it avoid doing?","options":["Choosing a focused use case","Agreeing on a success measure","Expanding scope before proving the first use case","Testing with the intended users"],"correct":2,"why":"The first mission is proof. Scaling enthusiasm before evidence is discouraged."},
+{"setup":"Set 4 – Adoption Gate and Decision Making","q":"At the end of Phase I, the MVP has not shown measurable value. What does the article recommend?","options":["Scale it to every department","Pivot or continue carefully instead of scaling an unproven pattern","Hide the results","Add more features without reviewing the problem"],"correct":1,"why":"The adoption gate asks whether Phase I proved measurable value; if not, the organization pivots or sustains."},
+{"setup":"Set 4 – Adoption Gate and Decision Making","q":"Why is an adoption gate useful before scaling an AI solution?","options":["It makes the project look more complex","It checks evidence of value before more teams and resources are added","It removes the need for user feedback","It guarantees that the model will never fail"],"correct":1,"why":"The gate prevents scaling a pattern that has not yet proven itself."},
+{"setup":"Set 4 – Adoption Gate and Decision Making","q":"A pilot receives positive comments, but there is no evidence that it saves time or reduces errors. What is the strongest next step?","options":["Declare success based only on comments","Collect and review measurable results against the agreed success metrics","Immediately create five more pilots","Stop collecting usage data"],"correct":1,"why":"The article distinguishes enthusiasm from evidence and calls for measurable value."},
+{"setup":"Set 4 – Adoption Gate and Decision Making","q":"Which result is the best reason to move from Phase I to Phase II?","options":["The demo received applause","The use case met its agreed success measures and showed business value","The project used a popular model","The team completed many lines of code"],"correct":1,"why":"Phase II unlocks when Phase I proves measurable value."},
+{"setup":"Set 5 – Scaling the Playbook","q":"After one use case proves value, the company wants to repeat the approach in other departments. What should the FDE prepare?","options":["A playbook that documents the proven approach","A new unrelated product","A plan to remove all process documentation","A separate solution with no shared learning"],"correct":0,"why":"Phase II packages the playbook so the proven pattern can be reused."},
+{"setup":"Set 5 – Scaling the Playbook","q":"Why can the next use case become faster and cheaper after a successful MVP?","options":["The company no longer needs testing","The team can reuse a proven playbook instead of starting from zero","All departments have identical systems","The AI model no longer needs monitoring"],"correct":1,"why":"The article says reuse of the playbook makes each new use case faster and cheaper."},
+{"setup":"Set 5 – Scaling the Playbook","q":"Which team structure is described for Phase II in the article?","options":["One lead FDE and two FDEs working as a pod","One salesperson for every department","One large team with no lead","Only external consultants"],"correct":0,"why":"The article describes a pod with one Lead FDE and two FDEs."},
+{"setup":"Set 5 – Scaling the Playbook","q":"A second department wants to use the proven solution, but its workflow is slightly different. What should the FDE do?","options":["Copy the first implementation without checking","Reuse the playbook while validating the new department's workflow and needs","Reject the department","Remove the original success metrics"],"correct":1,"why":"A playbook is reusable guidance, not a reason to ignore differences in the next workflow."},
+{"setup":"Set 6 – Enterprise Scale and Capability Transfer","q":"What is the main goal of Phase III in the article?","options":["Keep the customer dependent on external FDEs","Transfer capability so the enterprise can build and run more of the work internally","Stop all AI projects","Return every solution to prototype stage"],"correct":1,"why":"Phase III focuses on transferring capability to the enterprise."},
+{"setup":"Set 6 – Enterprise Scale and Capability Transfer","q":"At enterprise scale, who helps maintain architecture consistency across multiple pods?","options":["A Principal Forward Deployed Engineer","A customer receptionist","A marketing coordinator","An external end user"],"correct":0,"why":"The article assigns architecture consistency to a Principal FDE."},
+{"setup":"Set 6 – Enterprise Scale and Capability Transfer","q":"Which result best shows that capability transfer is working?","options":["The company needs more external FDEs for every change","Internal teams can operate and extend the AI workflows with less FDE support","All decisions are sent back to the vendor","The original FDE performs every update"],"correct":1,"why":"The article says successful capability transfer reduces long-term FDE dependency."},
+{"setup":"Set 6 – Enterprise Scale and Capability Transfer","q":"Why does the article say the best FDE model should not create permanent dependency?","options":["Because AI systems should never be updated","Because the customer should gain the skills to build, operate, and govern AI workflows","Because external engineers cannot write code","Because production systems do not need support"],"correct":1,"why":"The FDE is a catalyst; building internal capability is the destination."},
+{"setup":"Set 7 – Business Value and ROI","q":"An AI project reduces the time needed to process each request. What should the team do to show business value?","options":["Report only the number of prompts used","Compare processing time before and after, using agreed measures","Count how many people attended the demo","Measure only the model's response length"],"correct":1,"why":"Measurable outcomes such as time saved help prove ROI."},
+{"setup":"Set 7 – Business Value and ROI","q":"A pilot is popular with users but increases operating cost more than the value it creates. What should the FDE recommend?","options":["Scale immediately because users like it","Review the cost and value, then adjust or reconsider the solution","Ignore the cost","Remove all success metrics"],"correct":1,"why":"A solution should demonstrate measurable business value, not just user interest."},
+{"setup":"Set 7 – Business Value and ROI","q":"Why should success metrics be agreed before development begins?","options":["To make the project longer","To give the team a clear way to judge whether the solution worked","To avoid speaking with users","To guarantee a specific AI model is selected"],"correct":1,"why":"The article says the FDE defines what success looks like before the build begins."},
+{"setup":"Set 7 – Business Value and ROI","q":"Which is the strongest example of an outcome-based goal?","options":["Use the newest LLM","Reduce average case handling time by 25% while maintaining answer quality","Build a chatbot with a modern design","Use at least three AI tools"],"correct":1,"why":"This goal describes a measurable business result and includes a quality condition."},
+{"setup":"Set 8 – Production Readiness and Collaboration","q":"A prototype works with sample data but fails with real customer data. What should the FDE focus on?","options":["Real data conditions, integrations, and production requirements","Changing the demo presentation","Adding more sample records only","Removing the customer workflow"],"correct":0,"why":"The article says the MVP should be built against real production conditions."},
+{"setup":"Set 8 – Production Readiness and Collaboration","q":"Which group of teams should an FDE work with to move an MVP into production?","options":["IT, Security, and Data teams","Only the design team","Only the finance team","Only the sales team"],"correct":0,"why":"The article specifically mentions working with IT, Security, and Data teams."},
+{"setup":"Set 8 – Production Readiness and Collaboration","q":"A solution is live, but its performance is not reviewed after deployment. What important activity is missing?","options":["Continuous operational follow-up and measurement","A new company logo","More slides for the launch","A second programming language"],"correct":0,"why":"The FDE mandate continues until the system is live and delivering measurable value."},
+{"setup":"Set 8 – Production Readiness and Collaboration","q":"A customer asks for a large rollout before the first use case has been validated. What is the best FDE response?","options":["Agree and deploy everywhere","Explain the need to prove the first use case and its value before scaling","Stop the project","Remove the MVP"],"correct":1,"why":"The article recommends proving value before scaling the pattern."},
+{"setup":"Set 9 – FDE Judgment: Choose the Best Next Step","q":"A business team has a clear problem, but the required data is spread across several systems. What should the FDE do next?","options":["Ignore the data sources and select a model","Identify the required data and understand how the systems can be connected","Ask users to manually copy everything forever","Deploy without checking permissions"],"correct":1,"why":"The FDE identifies required data and designs the end-to-end solution around the workflow."},
+{"setup":"Set 9 – FDE Judgment: Choose the Best Next Step","q":"A pilot meets its target in one department. Another department wants the same solution, but has different approval rules. What is the best approach?","options":["Reuse the proven playbook and adapt it to the new department's workflow and controls","Copy the first setup without changes","Ignore the approval rules","Start a company-wide rollout immediately"],"correct":0,"why":"Scaling means reusing what worked while checking the needs and conditions of each new use case."},
+{"setup":"Set 9 – FDE Judgment: Choose the Best Next Step","q":"An enterprise has several AI pods, but each pod uses a different architecture and security approach. What is the most useful action?","options":["Allow every pod to continue independently","Have a Principal FDE guide architecture consistency across pods","Stop all internal teams","Remove security reviews"],"correct":1,"why":"The article describes the Principal FDE as responsible for architecture consistency."},
+{"setup":"Set 9 – FDE Judgment: Choose the Best Next Step","q":"Which statement best summarizes the FDE approach described in the article?","options":["Choose a model first and find a problem later","Understand the workflow, prove value with an MVP, scale what works, and transfer capability","Build a demo and hand it over immediately","Keep all knowledge with the external engineering team"],"correct":1,"why":"This captures the article's three stages: prove the MVP, package the playbook, and transfer capability."},
+{"setup":"Set 10 – Responsible AI and Risk Awareness","q":"An AI assistant can read employee records. The business asks the FDE to make it available to every employee. What should be checked before launch?","options":["Whether every employee has the same job title","Which users are allowed to see each type of record and how access will be enforced","Whether the assistant has a friendly name","Whether the launch email is ready"],"correct":1,"why":"Production use must fit the customer's security and access requirements."},
+{"setup":"Set 10 – Responsible AI and Risk Awareness","q":"During testing, the AI gives a useful answer but includes information from a document the user is not allowed to view. What is the main issue?","options":["The response is too short","Access control in the retrieval process is not working correctly","The model needs a different colour theme","The user needs a faster laptop"],"correct":1,"why":"Enterprise AI must retrieve information that the particular user is authorized to access."},
+{"setup":"Set 10 – Responsible AI and Risk Awareness","q":"A business process includes a final decision that must legally be made by a person. How should the FDE design the workflow?","options":["Let the AI make the final decision without review","Keep the required human decision or approval step in the workflow","Remove the decision step","Ask the AI to hide its recommendation"],"correct":1,"why":"The solution must respect the real business process and its required controls."},
+{"setup":"Set 10 – Responsible AI and Risk Awareness","q":"The customer asks how the AI solution will be checked after launch. Which response is most appropriate?","options":["Once deployed, no further checks are needed","Define monitoring and review measures for quality, errors, and business results","Only check whether the homepage loads","Wait until users stop reporting issues"],"correct":1,"why":"A production solution needs ongoing checks to confirm it remains useful and reliable."}
+];
+const $=id=>document.getElementById(id);
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+let round=[],pos=0;
+let usedQuestions=new Set();
+function start(){
+ let available=bank.map((_,i)=>i).filter(i=>!usedQuestions.has(i));
+ if(available.length<4){usedQuestions.clear();available=bank.map((_,i)=>i)}
+ const selected=shuffle(available).slice(0,4);
+ selected.forEach(id=>usedQuestions.add(id));
+ round=selected.map(id=>({id,order:shuffle([0,1,2,3]),choice:null}));
+ pos=0;
+ $('prev').hidden=false;$('end').hidden=true;$('play').hidden=false;
+ draw();
+}
+function score(){return round.filter(r=>r.choice===bank[r.id].correct).length}
+function allAnswered(){return round.every(item=>item.choice!==null)}
+function draw(focus=false){
+ const r=round[pos],item=bank[r.id];
+ $('setup').textContent=item.setup;
+ $('question').textContent=item.q.replace(/\s*\n\s*/g,' ');
+ $('kind').textContent=score()+' correct · Goal 3';
+ $('counter').textContent='Question '+(pos+1)+' / '+round.length;
+ document.querySelector('.track').innerHTML=round.map((_,i)=>'<i class="'+(i===pos?'current':i<pos?'done':'')+'"></i>').join('');
+ const locked=r.choice!==null;
+ $('options').replaceChildren();
+ r.order.forEach((choice,i)=>{
+  const btn=document.createElement('button'),letter=document.createElement('b');
+  letter.textContent='ABCD'[i];
+  btn.append(letter,document.createTextNode(item.options[choice]));
+  btn.disabled=locked;
+  if(locked&&choice===item.correct)btn.className='right';
+  else if(r.choice===choice)btn.className='wrong';
+  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;draw();showResultIfComplete()};
+  $('options').append(btn);
+ });
+ $('feedback').textContent=r.choice===item.correct
+  ?'Correct! +1 point. '+item.why
+  :r.choice!==null
+   ?'Incorrect. Correct answer: '+'ABCD'[r.order.indexOf(item.correct)]+'. '+item.why
+   :'Choose one answer.';
+ const last=pos===round.length-1;
+ $('prev').hidden=false;$('next').hidden=false;
+ $('prev').disabled=pos===0;
+ $('next').disabled=last?!allAnswered():!locked;
+ $('next').textContent=last?'Finish ✓':'Next →';
+ if(focus){$('question').focus({preventScroll:true});$('play').scrollIntoView({block:'start'})}
+}
+function showResultIfComplete(){
+ if(!$('end').hidden||!allAnswered())return;
+ const correct=score();
+ $('finish').textContent=correct>=3?'Congratulations, you have cracked this booth!':'You did not pass this booth.';
+ $('summary').textContent=correct+' of '+round.length+' correct.';
+ $('end').hidden=false;$('next').hidden=true;$('prev').hidden=true;
+ $('end').scrollIntoView({block:'nearest'});
+ $('finish').focus({preventScroll:true});
+}
+$('prev').onclick=()=>{if(pos){pos--;draw(true)}};
+$('next').onclick=()=>{
+ if(pos<round.length-1){pos++;draw(true)}
+ else showResultIfComplete();
+};
+/* Everything stays on one page: the article remains visible above the quiz. */
+$('begin').onclick=()=>{
+ $('begin').hidden=true;
+ start();
+ $('play').scrollIntoView({behavior:'smooth',block:'start'});
+ $('question').focus({preventScroll:true});
+};
+$('again').onclick=()=>{
+ $('reading').scrollIntoView({behavior:'smooth',block:'start'});
+ $('reading').focus({preventScroll:true});
+};
+const c=document.querySelector('canvas').getContext('2d');
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
+// Pixel-art terminal sticker with a smiling screen and a stepped drop shadow.
+box(21,27,69,48,'#483364');box(15,20,69,48,'#251e37');box(10,25,79,38,'#251e37');box(15,25,69,38,'#dcf89d');box(19,29,61,29,'#312742');box(30,35,5,8,'#dcf89d');box(61,35,5,8,'#dcf89d');box(41,46,4,4,'#dcf89d');box(55,46,4,4,'#dcf89d');box(45,50,10,3,'#dcf89d');box(31,45,5,3,'#e5a3d4');box(64,45,5,3,'#e5a3d4');box(44,68,12,6,'#251e37');box(34,74,32,5,'#251e37');star(3,4,4,'#fff6dc');star(85,7,3,'#392852');star(92,66,3,'#fff6dc');
+</script>
+</body>
+</html>

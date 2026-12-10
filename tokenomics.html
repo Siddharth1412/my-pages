@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenisation | RapidX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211e31;background-color:#f6f3eb;background-image:radial-gradient(#c9c3bc .8px,transparent 1px);background-size:12px 12px;font:16px "Trebuchet MS",Arial,sans-serif}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,54px) 20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#b9a4fa;border:2px solid;border-radius:22px;padding:32px clamp(22px,4vw,52px);box-shadow:5px 5px #262134;min-height:190px;display:flex;align-items:center}.hero:after{content:'';position:absolute;right:-40px;inset-block:-140px;width:40%;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 16px,#9e87de 17px 18px);transform:rotate(-20deg)}h1{font:900 clamp(35px,5vw,70px)/.99 Arial,sans-serif;letter-spacing:-.066em;margin:0;max-width:74%}h1 em{font-style:normal;color:#38216f}canvas{width:23%;max-width:184px;image-rendering:pixelated;position:absolute;right:5%;transform:rotate(6deg)}.panel{margin-top:23px;background:#fffdf7;border:2px solid;border-radius:19px;box-shadow:5px 5px #262134;padding:clamp(20px,3vw,38px)}.meta,.actions,.pnav{display:flex;align-items:center;gap:12px}.meta{justify-content:space-between}.pill,.count,label,h3{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}.pill{padding:7px 11px;border:1.5px solid;border-radius:6px;background:#e1f6a0}.track{display:flex;gap:4px;margin:15px 0 24px}.track i{height:5px;flex:1;border-radius:2px;background:#e5e0e9}.track .done{background:#8160c7}.track .current{background:#302244}h2{font:700 clamp(20px,2.2vw,29px)/1.32 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px;white-space:pre-line}.setup{white-space:pre-line;font-size:17px;line-height:1.55;margin-bottom:14px}.setup:empty{display:none}label{display:block;margin:8px 0}.actions{justify-content:space-between;flex-wrap:wrap;margin-top:18px}textarea{resize:vertical;width:100%;min-height:83px;background:#f6f3fc;border:1.5px solid #9f94ad;border-radius:10px;padding:14px;font:inherit;color:inherit}button{cursor:pointer;font:700 15px inherit;font-family:inherit;font-size:15px;font-weight:bold;background:#fffdf7;color:inherit;border:1.5px solid;border-radius:9px;padding:12px 16px}button:hover:enabled{transform:translateY(-1px)}button:disabled{opacity:.35;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #713ad0;outline-offset:3px}#next,#again{background:#30263e;color:white}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border:1px solid #adc08e}#end{text-align:center;padding:48px 20px}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 13px}.hero{min-height:144px;padding:23px 18px}h1{max-width:79%;font-size:37px}canvas{right:2%;width:18%}.panel{padding:18px 15px}.pnav{gap:5px}button{padding:10px}.count{font-size:10px}.actions{gap:8px}}
+#options{display:grid;gap:9px}#options button{text-align:left;display:flex;align-items:center;gap:12px;background:#f7f3ff;font-weight:500;line-height:1.4}#options b{background:#e6dafc;border-radius:5px;padding:4px 8px}#options button:disabled{opacity:1}#options .right{background:#e3f4b9}#options .wrong{background:#ffe1e4}#feedback{font-size:14px}dialog{max-width:min(440px,88vw);padding:32px;text-align:center;border:2px solid;border-radius:20px;background:#e2f5a8;color:#30263e;box-shadow:7px 7px #30263e}dialog::backdrop{background:#241832aa}.spark{font-size:38px;color:#7153b7;margin-bottom:10px}#reading{max-width:78ch;margin-inline:auto}#reading p{line-height:1.55}#reading h3{font:700 19px/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:22px 0 4px}#reading h3+p{margin-top:5px}#reading a{color:#513686}#reading footer{border-top:1px solid #c8bce0;margin-top:22px}#begin{background:#30263e;color:white}button{min-height:44px}@media(max-width:600px){#begin{width:100%}.actions{display:grid;grid-template-columns:1fr}.pnav{display:grid;grid-template-columns:1fr 1fr}#options button{font-size:16px;line-height:1.45}.panel{overflow-wrap:anywhere}dialog{margin:auto}} #reading{max-width:100%;margin:20px auto 0}#reading img{display:block;width:100%;height:auto;background:white;margin-bottom:10px;border:1px solid #b7aeca;border-radius:8px}#reading a{display:inline-flex;align-items:center;min-height:44px} @media(max-width:600px){#reading{margin-left:-8px;margin-right:-8px;max-width:none}} 
+#reading{max-width:82ch;margin:20px auto 0;padding:0 2px}
+#reading .lead{font:700 clamp(20px,2.5vw,27px)/1.4 Arial,sans-serif;color:#38216f}
+#reading h2{margin-top:30px;margin-bottom:10px;color:#38216f}
+#reading h3{margin-top:19px}
+#reading p,#reading li{line-height:1.65}
+#reading ol,#reading ul{padding-left:24px}
+#reading li{margin:8px 0}
+#reading table{width:100%;margin:10px 0}#reading th,#reading td{border-color:#b7aeca;vertical-align:top}#reading th{background:#efe9fb}
+#reading code{background:#efe9fb;padding:2px 6px;border-radius:5px;font-size:14px}
+#begin{margin:20px 0 5px}
+@media(max-width:600px){#reading{margin-left:0;margin-right:0;max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Explore<br><em>Tokenisation</em></h1><canvas aria-hidden="true" width="104" height="88"></canvas></header>
+<article aria-label="Tokenisation learning content" id="reading" tabindex="-1">
+<div class="intro-copy">
+<p class="lead">Understanding and counting tokens: learn how input, output, cached, and reasoning tokens affect API usage, model limits, and costs.</p>
+</div>
+<h2>Overview</h2>
+<p>Tokens are the units that OpenAI models use to process text. A token can represent a character, part of a word, a whole word, or punctuation. Spaces also affect how text is divided into tokens.</p>
+<p>A token count is not the same as a word count. The same text can produce different token counts depending on the model, its encoding, and the language.</p>
+<h2>Understand how text becomes tokens</h2>
+<p>When you send text to a model:</p>
+<ol>
+<li>The text is divided into tokens.</li>
+<li>The model processes those tokens.</li>
+<li>The model generates output tokens. These can include the text you receive and, for reasoning models, internal reasoning tokens that aren't shown as answer text.</li>
+</ol>
+<h3>Use rough estimates for English text</h3>
+<ul>
+<li>1 token is approximately 4 characters.</li>
+<li>1 token is approximately three-quarters of a word.</li>
+<li>100 tokens are approximately 75 words.</li>
+</ul>
+<p>These are estimates, not exact counts. Sentence and paragraph lengths vary, and other languages can have different relationships between characters, words, and tokens.</p>
+<h3>Account for spaces and capitalization</h3>
+<p>A word can be divided into different tokens depending on its spelling, capitalization, and surrounding text. For example, <code>red</code>, <code>Red</code>, and <code> red</code> do not contain identical text: the last example includes a leading space. An encoding can represent them differently.</p>
+<p>Token IDs also depend on the encoding. Do not assume that an example token ID applies to every model.</p>
+<h2>Distinguish input and output tokens</h2>
+<table>
+<tr><th>Category</th><th>What it describes</th></tr>
+<tr><td>Input tokens</td><td>Tokens supplied to the model in a request. These are also called prompt tokens.</td></tr>
+<tr><td>Output tokens</td><td>Tokens generated by the model. Chat Completions calls these completion tokens.</td></tr>
+<tr><td>Cached input tokens</td><td>Input tokens reused through prompt caching. Their pricing can differ from uncached input tokens.</td></tr>
+<tr><td>Reasoning tokens</td><td>Tokens a reasoning model uses internally before producing its visible answer.</td></tr>
+</table>
+<p>Reasoning tokens are not visible as answer text, but they count toward output usage and are billed as output tokens. A short visible answer can therefore use more tokens than its displayed text suggests.</p>
+<h2>Count tokens before sending a request</h2>
+<h3>Count plain text</h3>
+<p>Use the Tokenizer to see how text is divided into tokens. For programmatic plain-text tokenization, use <code>tiktoken</code>. Select the encoding for your target model, such as with <code>tiktoken.encoding_for_model(model)</code>.</p>
+<p>A plain-text token count does not necessarily include all tokens in an API request. Message structure, tools, schemas, images, and files can affect the full input count.</p>
+<h3>Count a complete Responses input</h3>
+<p>For a complete Responses API input, use the input-token counting API. It accepts Responses input formats, including messages, images, files, tools, and conversations. Its count includes formatting tokens used for request structure, such as message roles and boundaries.</p>
+<p>An input count does not predict how many output tokens the model will generate.</p>
+<p>Counting input tokens with the Responses input-token counting API (<code>POST /v1/responses/input_tokens</code>) is free and does not consume your model's normal inference quota. If you later send a request to generate a response, that separate request is billed according to the applicable API pricing.</p>
+<h2>Check actual token usage</h2>
+<p>After a request, inspect its usage information. Field names vary by endpoint:</p>
+<ul>
+<li>Chat Completions reports <code>prompt_tokens</code>, <code>completion_tokens</code>, and <code>total_tokens</code>.</li>
+<li>Responses reports <code>input_tokens</code>, <code>output_tokens</code>, and <code>total_tokens</code>.</li>
+</ul>
+<p>You can also review activity over time in the Usage Dashboard.</p>
+<h2>Stay within model limits</h2>
+<p>Check your model's documentation for its context window and maximum output. These limits can differ between models.</p>
+<p>The context window limits the tokens a model can work with in a request. Models also have an output limit. For reasoning models, allow space for reasoning tokens as well as the visible answer.</p>
+<p>If your input is too large, you can:</p>
+<ul>
+<li>Shorten or rephrase the prompt.</li>
+<li>Remove unnecessary or repeated context.</li>
+<li>Divide large inputs into smaller parts.</li>
+<li>Summarize or preprocess text before sending it.</li>
+</ul>
+<p>Use the output-token setting supported by your endpoint and model. Chat Completions uses <code>max_completion_tokens</code>; Responses uses <code>max_output_tokens</code>.</p>
+<p>These request-size limits are separate from API rate limits and monthly usage or spend limits.</p>
+<h2>Understand token pricing</h2>
+<p>For token-based API pricing, the rate depends on the model and token category. Input, cached input, and output tokens can have different prices. Other API capabilities can use different billing units.</p>
+<p>When comparing models, consider the total tokens and cost needed to complete your task. A lower price per million tokens does not necessarily produce a lower total cost: models can tokenize the same text differently and generate different amounts of output or reasoning. Test representative tasks rather than comparing only the visible response length.</p>
+<h2>Account for multiple completions</h2>
+<p>When an endpoint and model support generating multiple completions, those additional completions use tokens too.</p>
+<ul>
+<li>For Chat Completions, setting <code>n</code> above 1 generates multiple choices. You are charged for the generated tokens across those choices.</li>
+<li>For the legacy Completions API, <code>best_of</code> can generate candidates that are not all returned. For example, <code>best_of = 3</code> can generate up to 3 × <code>max_tokens</code> completion tokens across the candidates.</li>
+</ul>
+<p>These parameters are endpoint-specific. Do not assume that <code>n</code> or <code>best_of</code> is supported by another API or model.</p>
+</article>
+<button id="begin" type="button">Start the challenge →</button>
+<section class="panel" hidden="" id="play"><div class="meta"><span class="pill" id="kind"></span><span class="count" id="counter"></span></div><div aria-hidden="true" class="track"></div><div class="setup" id="setup"></div><h2 id="question" tabindex="-1"></h2><div aria-labelledby="question" id="options" role="group"></div><p id="feedback" role="status"></p><div class="actions"><div class="pnav"><button aria-label="Previous question" id="prev">← Back</button><button id="next"></button></div></div></section>
+<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p><button id="again">Back to content ↻</button></section>
+</main>
+<script>
+const bank=[
+{"setup":"Set 1 – Estimates, Input Structure and Billing","q":"A 750-word English report is translated into Hindi. Which estimate follows from the reading?","options":["Roughly 560 tokens for the English report. Use that figure for Hindi too.","Exactly 1,000 tokens in both languages because the meaning is preserved.","Roughly 1,000 tokens for the English report. Count the Hindi version separately.","Exactly 750 tokens for English. Estimate Hindi from its word count alone."],"correct":2,"why":"100 tokens are approximately 75 words, so 750 words is roughly 1,000 tokens. Other languages have different relationships, so Hindi must be counted separately."},
+{"setup":"Set 1 – Estimates, Input Structure and Billing","q":"A user's text accounts for 380 tokens, but the full Responses input counts as 510 before generation. Which pair could explain the gap?","options":["Cached output and the number of choices returned.","A tool definition and the boundaries between messages.","A tool definition and the reply the model will generate.","Internal reasoning and the boundaries between messages."],"correct":1,"why":"Tools, schemas and message structure (roles and boundaries) add to the full input count. Output and reasoning are not part of the input."},
+{"setup":"Set 1 – Estimates, Input Structure and Billing","q":"A reasoning model reports 205 output tokens. Its 45-token visible answer and its internal reasoning account for all of them. Which figures belong in the usage report?","options":["45 reasoning tokens and 160 billable output tokens.","160 reasoning tokens and 45 billable output tokens.","205 reasoning tokens and 250 billable output tokens.","160 reasoning tokens and 205 billable output tokens."],"correct":3,"why":"Reasoning = 205 − 45 = 160. Reasoning tokens count toward output usage and are billed as output, so all 205 output tokens are billable."},
+{"setup":"Set 1 – Estimates, Input Structure and Billing","q":"A Chat Completions request generates three choices of 60, 75 and 90 tokens. Only the middle choice is displayed. How many completion tokens are charged?","options":["150","75","90","225"],"correct":3,"why":"With n above 1 you are charged for generated tokens across all choices: 60 + 75 + 90 = 225."},
+{"setup":"Set 2 – Encodings, Counting API and Limits","q":"A logger strips a leading space from a word. Both the original and edited strings encode to one token. What can the engineer conclude?","options":["The IDs must differ by exactly one.","The counts match, so the IDs must also match.","The counts match. The token IDs may differ.","The IDs will match whenever both strings use lowercase letters."],"correct":2,"why":"A leading space changes the text, and an encoding can represent it differently even if the count is the same."},
+{"setup":"Set 2 – Encodings, Counting API and Limits","q":"An engineer counts 50 draft inputs using the Responses input-counting endpoint and sends one for generation. Which statement is accurate?","options":["The 50 counts are free and use no normal inference quota. Generation is billed separately.","Only the first count is free. Subsequent counts qualify for cached-input pricing.","Each count consumes normal inference quota, though only generation is billed.","The count for the chosen draft includes its eventual output, making generation free."],"correct":0,"why":"The input-token counting API is free and does not consume inference quota; the later generation request is billed separately."},
+{"setup":"Set 2 – Encodings, Counting API and Limits","q":"A model has a 10,000-token context window and a 2,000-token output limit. Input uses 8,800 tokens. A reply needs 900 visible tokens plus 500 reasoning tokens. Which limit does the plan exceed?","options":["Neither limit, since the visible answer needs only 900 tokens.","Context by 200 tokens. The output fits its own limit.","Output by 200 tokens. The input fits the context window.","Both limits by 200 tokens, since reasoning counts toward both."],"correct":1,"why":"Output is 1,400 tokens (under 2,000). Total 8,800 + 1,400 = 10,200, which exceeds the 10,000 context window by 200."},
+{"setup":"Set 2 – Encodings, Counting API and Limits","q":"Input costs are identical. Model A uses 600 output tokens at ₹1 per thousand. B uses 300 at ₹1.50 per thousand. Which comparison is correct?","options":["A saves ₹0.50 on the task.","B saves ₹0.15 on the task.","B saves ₹0.30 on the task.","A saves ₹0.15 on the task."],"correct":1,"why":"A costs ₹0.60, B costs ₹0.45, so B saves ₹0.15. A lower price per token does not necessarily mean a lower total cost."},
+{"setup":"Set 3 – Tools, Usage Fields and Pricing","q":"A developer needs to inspect word splits visually and then count an entire Responses request containing a PDF. Which pair fits, in that order?","options":["Usage Dashboard, then the target model's plain-text encoding.","Tokenizer, then the Responses input-token counting API.","tiktoken, then the Usage Dashboard before sending the request.","Responses input-token counting API, then a word count of the PDF."],"correct":1,"why":"The Tokenizer shows how text is split visually; the input-token counting API counts a complete Responses input including files."},
+{"setup":"Set 3 – Tools, Usage Fields and Pricing","q":"A dashboard already shows Responses output correctly. Which fields should it use for Chat Completions output and for the overall total on either endpoint?","options":["prompt_tokens and completion_tokens","completion_tokens and input_tokens","output_tokens and total_tokens","completion_tokens and total_tokens"],"correct":3,"why":"Chat Completions reports output as completion_tokens; both endpoints report total_tokens."},
+{"setup":"Set 3 – Tools, Usage Fields and Pricing","q":"A request contains 6,000 input tokens, including 4,000 cached tokens. At ₹2 per thousand ordinary input tokens and ₹0.50 per thousand cached tokens, what is the input charge?","options":["₹12","₹9","₹6","₹14"],"correct":2,"why":"2,000 ordinary tokens × ₹2 = ₹4, plus 4,000 cached × ₹0.50 = ₹2. Total ₹6."},
+{"setup":"Set 3 – Tools, Usage Fields and Pricing","q":"A legacy Completions request sets best_of to 3 and max_tokens to 80. The returned candidate has 51 tokens. Which statement follows?","options":["The ceiling across all candidates is 80 because they share one output allowance.","The configured ceiling across candidates is 240. The actual generated total is unknown.","The generated total is 153 because each candidate matches the winner's length.","The generated total is 51 because only the winner is returned."],"correct":1,"why":"best_of = 3 can generate up to 3 × max_tokens = 240 tokens across candidates; the exact total generated is not known from the returned candidate."},
+{"setup":"Set 4 – Token IDs, Totals and Output Caps","q":"A test copies token IDs for an English sentence from Model A into a test for Model B. What is the most reliable correction?","options":["Convert the IDs into a word count and use that as the reference.","Keep the IDs if both models produce the same token count.","Keep the IDs if the sentence has no punctuation.","Encode the original sentence using the encoding for Model B."],"correct":3,"why":"Token IDs depend on the encoding. Do not assume an example token ID applies to every model."},
+{"setup":"Set 4 – Token IDs, Totals and Output Caps","q":"A complete Responses input containing a question, an image and a file is counted at 2,400 tokens. Which value gives the actual total after generation?","options":["The completed request's total_tokens.","2,400 plus the visible answer's word count.","The completed request's output_tokens alone.","2,400 plus the configured maximum output."],"correct":0,"why":"An input count does not predict output. After the request, inspect its usage information: Responses reports total_tokens."},
+{"setup":"Set 4 – Token IDs, Totals and Output Caps","q":"A developer moves a 600-token output cap from Chat Completions to Responses. Which setting and interpretation are correct for a reasoning model?","options":["max_output_tokens = 600, reserved entirely for visible text.","max_completion_tokens = 600, applied separately to reasoning and visible text.","max_output_tokens = 600, shared by reasoning and visible output.","max_completion_tokens = 600, shared by reasoning and visible output."],"correct":2,"why":"Responses uses max_output_tokens, and reasoning tokens count toward output, so the cap is shared with the visible answer."},
+{"setup":"Set 4 – Token IDs, Totals and Output Caps","q":"A report exceeds the context window. Every section must be analysed. Which change addresses the failure while preserving coverage?","options":["Increase the monthly spend limit and resend the complete report.","Reduce the output cap to zero and analyse the complete report in one reply.","Increase requests per minute and submit the same input once.","Process sections in smaller requests, reserving room for each answer."],"correct":3,"why":"Divide large inputs into smaller parts, leaving space for output. Spend and rate limits are separate from request-size limits."},
+{"setup":"Set 5 – Estimates, Caps, Evidence and Choices","q":"An English passage has 1,200 characters and 225 words. What do the article's two estimates suggest?","options":["The word estimate suggests 300 and the character estimate suggests 4,800.","Both suggest around 300 tokens. The exact count still needs the target encoding.","Both establish exactly 300 tokens because the estimates agree.","The character estimate suggests 300 and the word estimate suggests 169."],"correct":1,"why":"1,200 ÷ 4 = 300 and 225 ÷ 0.75 = 300. These are estimates only; the exact count depends on the encoding."},
+{"setup":"Set 5 – Estimates, Caps, Evidence and Choices","q":"A response has a 500-token output cap. It uses 140 visible tokens and 330 reasoning tokens, with no other output. How much of the allowance remains?","options":["170 tokens","470 tokens","30 tokens","360 tokens"],"correct":2,"why":"Reasoning counts toward output: 140 + 330 = 470 used, leaving 30 of the 500-token cap."},
+{"setup":"Set 5 – Estimates, Caps, Evidence and Choices","q":"An engineer investigates a single expensive response and then checks whether the spike recurred over the month. Which evidence fits those tasks, respectively?","options":["The model's context window, then the monthly spend limit.","The input count before generation, then the response's output cap.","The Usage Dashboard's monthly total, then the tokenizer's word splits.","The response's usage fields, then the Usage Dashboard."],"correct":3,"why":"A request's usage fields show its own token use; the Usage Dashboard shows activity over time."},
+{"setup":"Set 5 – Estimates, Caps, Evidence and Choices","q":"Two configurations have equal input costs and output rates. A generates one 180-token choice. B generates choices of 70, 65 and 55 tokens and displays only the last. Which costs more?","options":["B, by the price of 10 output tokens.","A, by the price of 125 output tokens.","B, by the price of 55 output tokens.","A, by the price of 110 output tokens."],"correct":0,"why":"B is charged for all generated choices: 70 + 65 + 55 = 190, which is 10 more than A's 180."}
+];
+const $=id=>document.getElementById(id);
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+let round=[],pos=0;
+let usedQuestions=new Set();
+function start(){
+ let available=bank.map((_,i)=>i).filter(i=>!usedQuestions.has(i));
+ if(available.length<4){usedQuestions.clear();available=bank.map((_,i)=>i)}
+ const selected=shuffle(available).slice(0,4);
+ selected.forEach(id=>usedQuestions.add(id));
+ round=selected.map(id=>({id,order:shuffle([0,1,2,3]),choice:null,revealed:false,show:false}));
+ pos=0;
+ $('prev').hidden=false;$('end').hidden=true;$('play').hidden=false;
+ draw();
+}
+function score(){return round.filter(r=>r.choice===bank[r.id].correct).length}
+function draw(focus=false){
+ const r=round[pos],item=bank[r.id];
+ $('setup').textContent=item.setup;$('question').textContent=item.q;
+ $('kind').textContent=score()+' correct · Goal 3';$('counter').textContent='Question '+(pos+1)+' / '+round.length;
+ document.querySelector('.track').innerHTML=round.map((_,i)=>'<i class="'+(i===pos?'current':i<pos?'done':'')+'"></i>').join('');
+ const locked=r.choice!==null;
+ $('options').replaceChildren();
+ r.order.forEach((choice,i)=>{
+  const btn=document.createElement('button'),letter=document.createElement('b');
+  letter.textContent='ABCD'[i];btn.append(letter,document.createTextNode(item.options[choice]));btn.disabled=locked;
+  if(locked&&choice===item.correct)btn.className='right';
+  else if(r.choice===choice)btn.className='wrong';
+  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;draw();showResultIfComplete()};
+  $('options').append(btn);
+ });
+ $('feedback').textContent=r.choice===bank[r.id].correct
+  ?'Correct! +1 point. '+item.why
+  :r.choice!==null
+   ?'Incorrect. Correct answer: '+ 'ABCD'[r.order.indexOf(item.correct)]+'. '+item.why
+   :'Choose one answer.';
+ $('next').hidden=pos===round.length-1;$('prev').hidden=false;
+ $('prev').disabled=pos===0;$('next').disabled=!locked;
+ $('next').textContent=pos===round.length-1?'Finish ✓':'Next →';
+ if(focus){$('question').focus({preventScroll:true});$('play').scrollIntoView({block:'start'})}
+}
+$('prev').onclick=()=>{if(pos){pos--;draw(true)}};
+function showResultIfComplete(){
+ if(!$('end').hidden||!round.every(item=>item.choice!==null))return;
+ const correct=score();
+ $('finish').textContent=correct>=3?'Congratulations, you have cracked this booth!':'You did not pass this booth.';
+ $('summary').textContent=correct+' of '+round.length+' correct.';
+ $('end').hidden=false;$('next').hidden=true;$('prev').hidden=true;
+ $('finish').focus();
+}
+$('next').onclick=()=>{
+ if(pos<round.length-1){pos++;draw(true)}
+ else if(pos===round.length-1&&round.every(item=>item.choice!==null))showResultIfComplete();
+};
+$('again').onclick=()=>{
+ $('end').hidden=true;$('play').hidden=true;$('reading').hidden=false;$('begin').hidden=false;
+ window.scrollTo(0,0);$('reading').focus({preventScroll:true});
+};
+const c=document.querySelector('canvas').getContext('2d');
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
+// Pixel-art terminal sticker with a smiling screen and a stepped drop shadow.
+box(21,27,69,48,'#483364');box(15,20,69,48,'#251e37');box(10,25,79,38,'#251e37');box(15,25,69,38,'#dcf89d');box(19,29,61,29,'#312742');box(30,35,5,8,'#dcf89d');box(61,35,5,8,'#dcf89d');box(41,46,4,4,'#dcf89d');box(55,46,4,4,'#dcf89d');box(45,50,10,3,'#dcf89d');box(31,45,5,3,'#e5a3d4');box(64,45,5,3,'#e5a3d4');box(44,68,12,6,'#251e37');box(34,74,32,5,'#251e37');star(3,4,4,'#fff6dc');star(85,7,3,'#392852');star(92,66,3,'#fff6dc');
+start();
+$('begin').onclick=()=>{
+ $('reading').hidden=true;$('begin').hidden=true;$('play').hidden=false;
+ start();$('play').scrollIntoView({block:'start'});
+};
+</script>
+</body>
+</html>

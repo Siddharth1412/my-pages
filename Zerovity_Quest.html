@@ -1,0 +1,641 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zerovity Quest · VYBE’26</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#263f50,transparent 55%),#101c25;color:#f5eedc;font:17px/1.55 "DM Sans",system-ui,sans-serif;min-height:100vh}main{max-width:960px;margin:auto;padding:30px 20px 65px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #52636a;padding-bottom:16px;font-weight:750;letter-spacing:.06em}.ey{color:#9fe0cf;font-size:.82rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(3rem,8vw,5.6rem);margin:25px 0 10px}h2{font-size:clamp(2rem,5vw,3.1rem);margin:14px 0}p{max-width:74ch}button,select{font:inherit;border-radius:9px;padding:10px 16px;border:1px solid #79918f;color:inherit;background:#233640;cursor:pointer}button:hover:enabled{border-color:#f4cc87;background:#374955}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #f4cc87;outline-offset:3px}button.go{background:#f4cc87;color:#19232a;border:0;font-weight:750}button.go:hover{background:#ffe4b8}button:disabled{cursor:default}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px}.card,.sheet{border-radius:15px;padding:18px;background:#20323c;border:1px solid #435761}.sheet{background:#f3eddd;color:#182f34;margin:16px 0 22px;padding:clamp(18px,4vw,34px)}.sheet p{font-size:1.14rem}.card strong{color:#f3d295}.card p{margin:5px 0 0}.options button{text-align:left}.right{background:#23594f;border-color:#a5eed7}.wrong{background:#623d46;border-color:#f3bbc4}details{margin:18px 0}summary{cursor:pointer;color:#a8dfd0}a{color:#a8dfd0}.result{border-left:4px solid #f4cc87;padding:2px 16px;margin:20px 0}.result p{margin:5px 0 12px}progress{width:100%;accent-color:#90d6c2}h3{margin:16px 0 10px}.launch{margin-top:22px}.fine{font-size:.92rem;color:#c6d5d5}li{margin:8px 0}
+.match{display:grid;grid-template-columns:2em 1fr minmax(11em,auto);align-items:center;gap:12px;padding:15px 0;border-top:1px solid #57676d}.match label{cursor:pointer}.match select{width:100%}.mark{grid-column:2/-1;color:#f4cc87}.controls{margin:22px 0}details .grid{margin-top:12px}button:disabled{opacity:.55}@media(max-width:620px){.match{grid-template-columns:2em 1fr}.match select{grid-column:2}} .mark.good,.mark.bad{padding:12px 16px;border-radius:8px;border-left:4px solid}.mark.good{background:#173e32;color:#b3f4cf}.mark.bad{background:#48282f;color:#ffd2d6}#scoreBox{width:min(380px,88vw);box-sizing:border-box;color:#f5eedc;background:#20323c;border:1px solid #79918f;border-radius:16px;padding:32px}#scoreBox::backdrop{background:#071319cf}#closeScore{position:absolute;right:10px;top:8px;font-size:24px;padding:2px 10px}#scoreBox h2{margin-top:25px}</style><main><header><span>VYBE’26 / Hexaware</span><span class="ey">Treasure hunt station</span></header><section id="app"></section></main><dialog id="scoreBox" aria-labelledby="scoreTitle" aria-describedby="scoreDetail"><button type="button" id="closeScore" aria-label="Close score and view reasons">×</button><h2 id="scoreTitle"></h2><p id="scoreDetail"></p><button type="button" class="go" id="seeReasons">View reasons</button></dialog>
+<script>
+const pillars=[
+['Zero Vulnerability','Close security gaps that could expose data or give someone unauthorised access.'],
+['Zero Tech Debt','Modernise old technology or tangled code that makes future changes slow and risky.'],
+['Zero Backlog','Move approved work from the waiting list into delivery faster.'],
+['Zero Defects','Prevent incorrect software behaviour and catch quality problems before release.'],
+['Zero Tickets','Prevent or automatically resolve recurring operational issues that reach support.'],
+['Zero License','Replace dependence on paid software seats with a capability the business owns.']
+];
+const scenarios = [
+ [
+  "Airport baggage desk",
+  "Staff who left the airline can still see passengers’ bag tags. Team goal: remove their access and keep passenger details private.",
+  "To add one baggage belt, an engineer has to edit the same routing rule in four places. Team goal: keep one copy so future changes are easier.",
+  "Six new transfer routes have been approved. The developers have only had time to build two. Team goal: get the four waiting routes live.",
+  "A bag reaches the transfer belt, but the screen says the passenger collected it. Team goal: fix the wrong status and test it before release.",
+  "The tag printer works after it reconnects. Every morning, staff call IT to reconnect it. Team goal: restore the connection automatically.",
+  "The airline pays a monthly fee for every handler who uses a simple tag lookup tool. Team goal: build its own lookup and end that subscription."
+ ],
+ [
+  "Hospital appointments",
+  "Receptionists can browse records from clinics outside their assignment. Team goal: Keep private information in the right hands.",
+  "Only a retired scheduler can change the old appointment engine. Team goal: Simplify the existing setup before the next upgrade.",
+  "Eight signed-off clinic calendars are waiting to go live. Team goal: Help the team deliver what has already been approved.",
+  "A cancelled slot still appears reserved in the patient view. Team goal: Make the result match the business rule.",
+  "Clinic staff repeatedly call IT to restart waiting-room displays. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The hospital wants to replace its paid reminder add-on with an in-house service. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Warehouse picking",
+  "Temporary pickers retain stockroom access after their shifts end. Team goal: Check permissions before anyone else sees the records.",
+  "A discontinued handheld operating system makes scanner updates expensive. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved layouts for five new aisles have yet to be implemented. Team goal: Get this agreed change built and released.",
+  "Scanning a carton adds one item even when it contains twelve. Team goal: Catch this wrong result in testing before the next release.",
+  "Staff open a support request every time a scanner loses pairing. Team goal: Reduce the number of times support has to step in.",
+  "A fee applies per scanner for a simple packing checklist the warehouse could own. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Online checkout",
+  "Shared order links expose customers’ delivery addresses to strangers. Team goal: Protect the information from people outside the authorised group.",
+  "Changing a promotion means editing a chain of undocumented scripts. Team goal: Make the old system easier to change.",
+  "The agreed gift-wrap feature has waited three releases for capacity. Team goal: Move the approved work off the waiting list.",
+  "Removing one of two items leaves both in the payable total. Team goal: Correct the behaviour and test the same case again.",
+  "The payment feed pauses after maintenance and operators manually resume it every week. Team goal: Handle this recurring request automatically.",
+  "A seller wants its own address formatter to retire a per-order subscription. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Hotel reservations",
+  "Former front-desk agents can download current guest lists. Team goal: Limit access to the people who still need it.",
+  "An outdated room database forces engineers to build a converter for each integration. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved connecting-room requests are still on the development list. Team goal: Give the waiting feature a delivery slot.",
+  "Changing the checkout date drops the final night from the bill. Team goal: Make sure the software gives the expected result next time.",
+  "Night staff regularly ask IT to restore the lobby check-in screen. Team goal: Restore the service automatically when this happens again.",
+  "The chain wants to own its late-checkout workflow before a vendor-seat renewal. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Rail ticketing",
+  "A shared kiosk shows the previous traveller’s saved passenger details. Team goal: Keep private information in the right hands.",
+  "The fare engine depends on an unsupported runtime. Team goal: Simplify the existing setup before the next upgrade.",
+  "Four approved student pass features are waiting to be built. Team goal: Help the team deliver what has already been approved.",
+  "An overnight journey prints yesterday’s arrival date. Team goal: Make the result match the business rule.",
+  "Station staff call support to reset frozen platform displays after standby. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The operator wants to replace a paid seat-map widget with an owned component. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "University admissions",
+  "Student volunteers can open applicants’ financial documents. Team goal: Check permissions before anyone else sees the records.",
+  "Every change to a deadline must be copied into seven legacy forms. Team goal: Reduce the effort needed to maintain the current system.",
+  "Departments approved a new interview scheduler last term and are still awaiting delivery. Team goal: Get this agreed change built and released.",
+  "Submitting a corrected essay deletes the original application. Team goal: Catch this wrong result in testing before the next release.",
+  "Applicants keep asking the desk to resend their existing interview links. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The university pays a full vendor seat for each occasional reviewer and wants its own review tool. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Fleet dispatch",
+  "A former driver can still view live vehicle locations. Team goal: Protect the information from people outside the authorised group.",
+  "Route changes require editing hard-coded depot names across several services. Team goal: Make the old system easier to change.",
+  "Approved return-trip planning features remain in the delivery queue. Team goal: Move the approved work off the waiting list.",
+  "A route ending after midnight is marked as arriving before departure. Team goal: Correct the behaviour and test the same case again.",
+  "Dispatchers repeatedly ask IT to reconnect the tracking feed. Team goal: Handle this recurring request automatically.",
+  "Peak-season dispatchers each need a paid seat for a routing board the firm wants to build. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Payroll",
+  "Payslips from other departments appear in a broadly accessible shared folder. Team goal: Limit access to the people who still need it.",
+  "An aging payroll language makes even small rule changes depend on one specialist. Team goal: Replace the outdated part so future updates take less work.",
+  "New allowance reports have approval but await developer time. Team goal: Give the waiting feature a delivery slot.",
+  "A half-day allowance is paid twice when a shift spans midnight. Team goal: Make sure the software gives the expected result next time.",
+  "Employees routinely ask support to resend issued payslip links. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "Payroll wants to generate annual statements internally and retire its paid reporting plug-in. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Insurance claims",
+  "External assessors can see claim files after their assignments close. Team goal: Keep private information in the right hands.",
+  "A retired document format forces a custom converter on every integration. Team goal: Simplify the existing setup before the next upgrade.",
+  "New claim-intake forms are approved but still awaiting development. Team goal: Help the team deliver what has already been approved.",
+  "One damage photo uploaded twice triggers two settlement entries. Team goal: Make the result match the business rule.",
+  "Adjusters repeatedly ask support to restart a stalled document feed. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "A per-adjuster routing subscription is due for renewal and the insurer wants to own that workflow. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Library lending",
+  "Guest accounts can download named borrowing histories. Team goal: Check permissions before anyone else sees the records.",
+  "Replacing one branch code requires edits in decades-old circulation scripts. Team goal: Reduce the effort needed to maintain the current system.",
+  "The approved mobile hold queue has been waiting for a development slot. Team goal: Get this agreed change built and released.",
+  "Renewing a book shortens its due date by a day. Team goal: Catch this wrong result in testing before the next release.",
+  "Librarians request the same self-check terminal reset each morning. Team goal: Reduce the number of times support has to step in.",
+  "The library wants to build a due-date reminder and end its separate reminder licence. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Food delivery",
+  "A rider sees customer phone numbers after the delivery window ends. Team goal: Protect the information from people outside the authorised group.",
+  "The dispatch engine uses fixed city codes that slow every regional expansion. Team goal: Make the old system easier to change.",
+  "Restaurant pickup scheduling is approved but has missed two delivery cycles. Team goal: Move the approved work off the waiting list.",
+  "A cancelled item still appears in the rider’s collection list. Team goal: Correct the behaviour and test the same case again.",
+  "Dispatch repeatedly asks support to resume a paused restaurant feed. Team goal: Handle this recurring request automatically.",
+  "The firm wants to own a restaurant survey flow now charged per outlet. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Workshop registration",
+  "An open roster link reveals attendees’ contact details. Team goal: Limit access to the people who still need it.",
+  "Seat rules are copied across old spreadsheets and scripts that drift apart. Team goal: Replace the outdated part so future updates take less work.",
+  "Three approved language versions of registration are waiting to be built. Team goal: Give the waiting feature a delivery slot.",
+  "The confirmation message calls a waitlisted attendee confirmed. Team goal: Make sure the software gives the expected result next time.",
+  "Attendees repeatedly ask the help desk for their existing joining link. Team goal: Restore the service automatically when this happens again.",
+  "The organiser wants an owned check-in form to replace per-host software seats. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Bank onboarding",
+  "A branch user can view identification documents from unrelated branches. Team goal: Keep private information in the right hands.",
+  "A legacy identity adapter needs manual edits for every new document type. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved onboarding improvements now span twelve unstarted stories. Team goal: Help the team deliver what has already been approved.",
+  "The form rejects valid surnames containing a space. Team goal: Make the result match the business rule.",
+  "Branch staff repeatedly contact support to reconnect document scanners. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The bank wants to replace a paid onboarding checklist with one in its own portal. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Retail returns",
+  "Store trainees can open refund records after leaving their placement. Team goal: Check permissions before anyone else sees the records.",
+  "The return window is hard-coded in multiple generations of till software. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved exchange options sit behind earlier requests for engineering time. Team goal: Get this agreed change built and released.",
+  "Returning two units refunds the customer for just one. Team goal: Catch this wrong result in testing before the next release.",
+  "Stores keep asking support to clear a stuck receipt-print queue. Team goal: Reduce the number of times support has to step in.",
+  "The retailer wants to own a returns approval screen currently billed per store. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Manufacturing quality",
+  "Suppliers can read other vendors’ inspection results. Team goal: Protect the information from people outside the authorised group.",
+  "New gauges need custom bridges to an outdated inspection database. Team goal: Make the old system easier to change.",
+  "Approved sampling plans for new lines have yet to be configured and released. Team goal: Move the approved work off the waiting list.",
+  "An item exactly at the allowed size limit is marked as rejected. Team goal: Correct the behaviour and test the same case again.",
+  "Operators repeatedly call IT to reconnect measuring devices after shift change. Team goal: Handle this recurring request automatically.",
+  "The factory wants to replace a licensed sign-off widget with an owned approval flow. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Concert entry",
+  "Seasonal volunteers retain access to audience contact lists. Team goal: Limit access to the people who still need it.",
+  "Scanner software depends on a discontinued device library. Team goal: Replace the outdated part so future updates take less work.",
+  "The approved group-entry lane feature is waiting for a development team. Team goal: Give the waiting feature a delivery slot.",
+  "A valid balcony pass is shown as a floor ticket. Team goal: Make sure the software gives the expected result next time.",
+  "Door staff repeatedly request help restoring the scanner network profile. Team goal: Restore the service automatically when this happens again.",
+  "The promoter wants an owned guest-list tool to avoid buying a seat for every usher. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Mortgage servicing",
+  "A broker can still view loan statements after a transfer to another broker. Team goal: Keep private information in the right hands.",
+  "Changing repayment schedules requires edits to overlapping legacy calculators. Team goal: Simplify the existing setup before the next upgrade.",
+  "An approved payment holiday feature is still waiting for implementation. Team goal: Help the team deliver what has already been approved.",
+  "An extra repayment increases the outstanding balance on the statement. Team goal: Make the result match the business rule.",
+  "Customers repeatedly call support to retrieve already-issued interest letters. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The lender plans an owned letter generator to retire a licensed document add-on. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Parcel lockers",
+  "Old collection links continue to reveal recipient details. Team goal: Check permissions before anyone else sees the records.",
+  "Locker configuration depends on a single unsupported desktop tool. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved refrigerated locker support is awaiting development. Team goal: Get this agreed change built and released.",
+  "Opening a maintenance door marks a parcel collected. Team goal: Catch this wrong result in testing before the next release.",
+  "Depot staff repeatedly ask support to resynchronise offline lockers. Team goal: Reduce the number of times support has to step in.",
+  "The firm wants to own its locker reservation workflow and retire per-locker fees. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Sports league",
+  "Volunteer scorers can read confidential player registration documents. Team goal: Protect the information from people outside the authorised group.",
+  "Fixture changes require updates in three incompatible legacy systems. Team goal: Make the old system easier to change.",
+  "Approved women’s league statistics are waiting in the build queue. Team goal: Move the approved work off the waiting list.",
+  "A drawn match awards three points to the home team. Team goal: Correct the behaviour and test the same case again.",
+  "Officials repeatedly ask IT to reconnect the scoreboard after a break. Team goal: Handle this recurring request automatically.",
+  "The league wants to own its fixture publishing tool and end a per-club subscription. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Solar monitoring",
+  "Installers retain access to homes they no longer service. Team goal: Limit access to the people who still need it.",
+  "Each new inverter model needs custom code for an outdated data format. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved battery-health charts have yet to reach development. Team goal: Give the waiting feature a delivery slot.",
+  "The dashboard adds yesterday’s output to today’s total twice. Team goal: Make sure the software gives the expected result next time.",
+  "Operators routinely ask support to restart the sensor feed after outages. Team goal: Restore the service automatically when this happens again.",
+  "The operator wants to replace a metered reporting plug-in with an owned dashboard. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Recruitment",
+  "Interviewers can browse applications outside their assigned vacancies. Team goal: Keep private information in the right hands.",
+  "A single old workflow script handles every role and makes edits risky. Team goal: Simplify the existing setup before the next upgrade.",
+  "Hiring managers approved a referral view that engineers have yet to start. Team goal: Help the team deliver what has already been approved.",
+  "Withdrawing one application also withdraws a candidate’s other application. Team goal: Make the result match the business rule.",
+  "Candidates regularly contact support to resend interview invitations. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The team wants its own feedback form to retire full-price seats for occasional panellists. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Cinema booking",
+  "Ticket collection pages reveal other customers’ email addresses. Team goal: Check permissions before anyone else sees the records.",
+  "Every new auditorium must be coded by hand into legacy seat maps. Team goal: Reduce the effort needed to maintain the current system.",
+  "Preordering snacks has approval and is waiting for delivery. Team goal: Get this agreed change built and released.",
+  "Changing one seat cancels both seats in a booking. Team goal: Catch this wrong result in testing before the next release.",
+  "Staff repeatedly ask IT to reconnect ticket kiosks before evening shows. Team goal: Reduce the number of times support has to step in.",
+  "The chain wants an owned voucher checker to replace its per-screen software contract. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Pharmacy inventory",
+  "Contract couriers can read restricted stock-adjustment records. Team goal: Protect the information from people outside the authorised group.",
+  "An unsupported inventory engine limits changes to one specialist. Team goal: Make the old system easier to change.",
+  "Approved stock-transfer requests for new branches await a build. Team goal: Move the approved work off the waiting list.",
+  "Items expiring in December are sorted before items expiring in January of the same year. Team goal: Correct the behaviour and test the same case again.",
+  "Night shifts repeatedly contact support to restart the stock upload. Team goal: Handle this recurring request automatically.",
+  "The chain wants its own reorder worksheet in place of a per-branch subscription. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Museum exhibits",
+  "An unrestricted folder contains donors’ private loan agreements. Team goal: Limit access to the people who still need it.",
+  "Gallery labels depend on a discontinued publishing toolchain. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved audio guides for three exhibits are waiting for development. Team goal: Give the waiting feature a delivery slot.",
+  "Selecting the second exhibit plays the third exhibit’s recording. Team goal: Make sure the software gives the expected result next time.",
+  "Staff ask support to wake the same gallery screens every morning. Team goal: Restore the service automatically when this happens again.",
+  "The museum wants its own volunteer rota to replace a subscription billed per guide. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Utilities billing",
+  "Tenant accounts reveal the previous occupants’ contact information. Team goal: Keep private information in the right hands.",
+  "Meter conversions live in several older systems and changes take weeks. Team goal: Simplify the existing setup before the next upgrade.",
+  "An approved usage comparison feature is waiting to be built. Team goal: Help the team deliver what has already been approved.",
+  "A meter rollover produces a negative consumption charge. Team goal: Make the result match the business rule.",
+  "Agents regularly ask support to resend bills already available online. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The utility wants an owned bill formatter to retire a licensed rendering module. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Freight customs",
+  "Temporary brokers can access manifests from completed assignments. Team goal: Check permissions before anyone else sees the records.",
+  "A legacy customs format requires manual translation for every partner change. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved electronic declaration improvements remain unstarted. Team goal: Get this agreed change built and released.",
+  "A shipment of 100 kilograms is declared as 100 tonnes. Team goal: Catch this wrong result in testing before the next release.",
+  "Agents repeatedly need support to resume a paused manifest exchange. Team goal: Reduce the number of times support has to step in.",
+  "The carrier wants to replace licensed signature routing with a workflow it owns. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Catering orders",
+  "One corporate client can see another’s named guest list. Team goal: Protect the information from people outside the authorised group.",
+  "Menus are hard-coded in three old order systems. Team goal: Make the old system easier to change.",
+  "An approved dietary-preference feature has missed two sprints for capacity. Team goal: Move the approved work off the waiting list.",
+  "A meal marked vegan appears on the kitchen’s dairy list. Team goal: Correct the behaviour and test the same case again.",
+  "Kitchen staff regularly request help reconnecting order printers. Team goal: Handle this recurring request automatically.",
+  "The caterer plans an owned menu approval form to end its per-client subscription. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Equipment rental",
+  "A former contractor can download equipment location reports. Team goal: Limit access to the people who still need it.",
+  "Pricing rules depend on a spreadsheet engine no longer supported. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved weekend pickup options await a development slot. Team goal: Give the waiting feature a delivery slot.",
+  "Returning a tool on its due date triggers a late fee. Team goal: Make sure the software gives the expected result next time.",
+  "Branches repeatedly call support to restore handheld check-in devices. Team goal: Restore the service automatically when this happens again.",
+  "The firm wants to own its inspection checklist to replace per-inspector seats. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Employee travel",
+  "Expense reviewers can access passports for unrelated travellers. Team goal: Keep private information in the right hands.",
+  "Policy changes need separate edits in four old booking modules. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved rail travel support is waiting behind other development requests. Team goal: Help the team deliver what has already been approved.",
+  "The trip summary labels a refundable fare as non-refundable. Team goal: Make the result match the business rule.",
+  "Travellers repeatedly ask IT for copies of existing itineraries. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The company wants its own trip-approval flow to retire a paid approval suite. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Dental practice",
+  "A shared reception login exposes patient records to visiting contractors. Team goal: Check permissions before anyone else sees the records.",
+  "An outdated imaging link requires custom conversion on every update. Team goal: Reduce the effort needed to maintain the current system.",
+  "An approved family scheduling feature is waiting for developers. Team goal: Get this agreed change built and released.",
+  "Two adjacent bookings incorrectly show an overlapping chair assignment. Team goal: Catch this wrong result in testing before the next release.",
+  "Receptionists repeatedly ask support to reconnect image scanners. Team goal: Reduce the number of times support has to step in.",
+  "The practice wants to own its reminder workflow and end a per-dentist licence. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Grocery fulfilment",
+  "Pickers can download payment details unrelated to their role. Team goal: Protect the information from people outside the authorised group.",
+  "The product catalogue uses a retired format that slows new integrations. Team goal: Make the old system easier to change.",
+  "A requested substitution preference is approved but has yet to be built. Team goal: Move the approved work off the waiting list.",
+  "A one-kilogram substitution is billed at the price of ten kilograms. Team goal: Correct the behaviour and test the same case again.",
+  "Stores repeatedly request help restarting the overnight stock feed. Team goal: Handle this recurring request automatically.",
+  "The grocer plans to replace a per-shop checklist tool with its own app. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Grant management",
+  "Reviewers can see competing applicants’ private budgets outside their panel. Team goal: Limit access to the people who still need it.",
+  "Scoring rules rely on an undocumented spreadsheet macro chain. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved multilingual submission forms are waiting to be built. Team goal: Give the waiting feature a delivery slot.",
+  "The evaluation total drops the final reviewer’s score. Team goal: Make sure the software gives the expected result next time.",
+  "Panel members regularly contact support for replacement sign-in links. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The funder wants an owned review portal to retire a licence per assessor. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Recycling collection",
+  "A retired driver’s account still shows household collection details. Team goal: Keep private information in the right hands.",
+  "Route maps depend on an unsupported desktop database. Team goal: Simplify the existing setup before the next upgrade.",
+  "Bulky-item pickup was approved but remains in the delivery queue. Team goal: Help the team deliver what has already been approved.",
+  "A skipped collection is counted as completed in monthly totals. Team goal: Make the result match the business rule.",
+  "Crews repeatedly call IT to synchronise their handheld devices. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The council wants to own a dispatch board now licensed per vehicle. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Port operations",
+  "Guest agents can view other shippers’ cargo documents. Team goal: Check permissions before anyone else sees the records.",
+  "Berth rules are embedded in aging terminal-specific code. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved berth-planning enhancements await developer time. Team goal: Get this agreed change built and released.",
+  "Two ships receive a confirmed slot at the same berth and time. Team goal: Catch this wrong result in testing before the next release.",
+  "Controllers repeatedly ask support to restart a stalled arrival feed. Team goal: Reduce the number of times support has to step in.",
+  "The port wants its own gate-pass workflow to retire a per-terminal subscription. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "E-commerce search",
+  "Private wholesale prices appear in public search results. Team goal: Protect the information from people outside the authorised group.",
+  "New filters need changes in three generations of indexing code. Team goal: Make the old system easier to change.",
+  "A signed-off brand filter has waited two quarters for development. Team goal: Move the approved work off the waiting list.",
+  "Selecting blue products returns only red ones. Team goal: Correct the behaviour and test the same case again.",
+  "Merchants repeatedly ask support to restart paused catalogue imports. Team goal: Handle this recurring request automatically.",
+  "The retailer wants an owned autocomplete component to replace a paid add-on. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Campus housing",
+  "Residents can open room-allocation records belonging to other residents. Team goal: Limit access to the people who still need it.",
+  "The allocation engine runs only on an outdated operating system. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved roommate preference matching is awaiting development. Team goal: Give the waiting feature a delivery slot.",
+  "A student assigned one bed is counted twice in occupancy totals. Team goal: Make sure the software gives the expected result next time.",
+  "Residents repeatedly ask support to resend existing move-in confirmations. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The campus wants an owned inspection form to end licensing by residence hall. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Textile production",
+  "External buyers can view unreleased design files from other brands. Team goal: Keep private information in the right hands.",
+  "Dye recipes depend on a retired file format engineers must continually translate. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved production planning screens for two mills are waiting to be built. Team goal: Help the team deliver what has already been approved.",
+  "A 50-metre roll appears as 500 metres on the cutting list. Team goal: Make the result match the business rule.",
+  "Operators regularly request help restoring the label printer connection. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The mill wants to replace a paid sample approval portal with an owned workflow. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Book publishing",
+  "Freelancers retain access to unpublished manuscripts after contracts end. Team goal: Check permissions before anyone else sees the records.",
+  "Typesetting scripts use unsupported packages that make changes risky. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved accessibility metadata features are still waiting for engineering time. Team goal: Get this agreed change built and released.",
+  "The ebook contents link for chapter four opens chapter five. Team goal: Catch this wrong result in testing before the next release.",
+  "Editors repeatedly ask support to restart stalled proof exports. Team goal: Reduce the number of times support has to step in.",
+  "The publisher wants an owned approval service to avoid seats for one-time reviewers. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Public parking",
+  "Attendants can access payment histories for car parks outside their assignment. Team goal: Protect the information from people outside the authorised group.",
+  "New tariff zones require changes to many old rate tables. Team goal: Make the old system easier to change.",
+  "Approved electric-vehicle reservation features await delivery. Team goal: Move the approved work off the waiting list.",
+  "A visit spanning midnight triggers two full-day charges. Team goal: Correct the behaviour and test the same case again.",
+  "Staff repeatedly call IT to bring receipt machines back online. Team goal: Handle this recurring request automatically.",
+  "The operator wants an owned permit workflow to retire per-site software charges. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Home insurance quotes",
+  "An agent can access another household’s uploaded property photographs. Team goal: Limit access to the people who still need it.",
+  "A legacy rating engine requires separate updates for every sales channel. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved solar-panel cover options await a developer. Team goal: Give the waiting feature a delivery slot.",
+  "A quoted annual premium is displayed as the monthly payment. Team goal: Make sure the software gives the expected result next time.",
+  "Agents repeatedly ask support to retrieve existing quote documents. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The insurer wants to own quote comparison instead of paying for each agent seat. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Language learning",
+  "Tutors can see private learner notes from classes they never taught. Team goal: Keep private information in the right hands.",
+  "An unsupported audio player makes adding new lesson formats costly. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved offline exercises are waiting behind earlier build requests. Team goal: Help the team deliver what has already been approved.",
+  "A correctly accented word is marked wrong by the answer checker. Team goal: Make the result match the business rule.",
+  "Learners repeatedly ask support to resend their class link. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The school wants an owned tutor booking calendar to retire monthly licence fees. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Factory maintenance",
+  "Visitors can access confidential machine inspection records. Team goal: Check permissions before anyone else sees the records.",
+  "A legacy controller interface requires custom adapters for every line expansion. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved spare-part reservation screens are waiting for implementation. Team goal: Get this agreed change built and released.",
+  "A completed repair appears under the wrong machine serial number. Team goal: Catch this wrong result in testing before the next release.",
+  "Technicians repeatedly ask IT to restart a stalled parts feed. Team goal: Reduce the number of times support has to step in.",
+  "The factory wants an owned inspection scheduler to replace per-technician seats. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Charity donations",
+  "Volunteer accounts expose donors’ private addresses. Team goal: Protect the information from people outside the authorised group.",
+  "Old payment adapters make every new donation channel costly to integrate. Team goal: Make the old system easier to change.",
+  "Approved recurring donation controls await a build slot. Team goal: Move the approved work off the waiting list.",
+  "A monthly contribution is shown as an annual amount on receipts. Team goal: Correct the behaviour and test the same case again.",
+  "Donors repeatedly request copies of receipts already issued. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The charity wants to own pledge tracking and retire its per-fundraiser subscription. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Photography studio",
+  "Public gallery links expose albums marked private by clients. Team goal: Limit access to the people who still need it.",
+  "An outdated image format converter blocks routine platform upgrades. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved online print ordering is waiting for developer time. Team goal: Give the waiting feature a delivery slot.",
+  "Selecting a matte finish sends a glossy order to the printer. Team goal: Make sure the software gives the expected result next time.",
+  "Assistants repeatedly request support to reconnect the proofing display. Team goal: Restore the service automatically when this happens again.",
+  "The studio wants its own booking forms to replace a per-photographer subscription. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Vehicle servicing",
+  "Mechanics can read billing records for customers outside their workshop. Team goal: Keep private information in the right hands.",
+  "A legacy parts database needs handwritten mappings for each supplier. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved pickup scheduling is still waiting for implementation. Team goal: Help the team deliver what has already been approved.",
+  "A service completed at 12,000 km is recorded as 120,000 km. Team goal: Make the result match the business rule.",
+  "Branches repeatedly ask support to restart their parts synchronisation job. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The chain wants an owned inspection checklist to retire paid mechanic seats. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Water testing",
+  "Contractors can download confidential sample-location files after their project ends. Team goal: Check permissions before anyone else sees the records.",
+  "Sample labels depend on a discontinued barcode library. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved field sampling forms for three districts are waiting to be built. Team goal: Get this agreed change built and released.",
+  "A result in milligrams is displayed as grams. Team goal: Catch this wrong result in testing before the next release.",
+  "Lab staff repeatedly contact support to restore the instrument upload service. Team goal: Reduce the number of times support has to step in.",
+  "The lab wants its own sample approval screen to retire a per-user subscription. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Customer rewards",
+  "A shared link exposes a member’s full redemption history. Team goal: Protect the information from people outside the authorised group.",
+  "Points rules are duplicated across old web and till systems. Team goal: Make the old system easier to change.",
+  "An approved family points pool is waiting for development. Team goal: Move the approved work off the waiting list.",
+  "A reversed purchase still earns bonus points. Team goal: Correct the behaviour and test the same case again.",
+  "Store teams repeatedly ask support to reissue existing member invitations. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The chain wants to own its reward catalogue and end a vendor’s per-store fees. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Payroll outsourcing",
+  "An employer can view another client’s exported salary file. Team goal: Limit access to the people who still need it.",
+  "Client-specific rules depend on one undocumented legacy script. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved contractor payment features are still waiting for a sprint. Team goal: Give the waiting feature a delivery slot.",
+  "One unpaid leave day removes two days of salary. Team goal: Make sure the software gives the expected result next time.",
+  "Client admins repeatedly contact support to resend payroll confirmations. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The provider wants its own payslip approval flow to retire per-client licences. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Music streaming",
+  "Unreleased tracks appear in a folder readable by trial listeners. Team goal: Keep private information in the right hands.",
+  "An outdated catalogue format makes each distributor integration slow. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved collaborative playlists are waiting for developer time. Team goal: Help the team deliver what has already been approved.",
+  "Skipping a track credits the play to the following artist. Team goal: Make the result match the business rule.",
+  "Editors repeatedly ask support to resume stalled metadata imports. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The service wants an owned moderation queue to replace a per-reviewer subscription. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Office access",
+  "Departed employees’ badges still open office doors. Team goal: Check permissions before anyone else sees the records.",
+  "Badge readers depend on an unsupported configuration program. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved visitor preregistration has yet to be built. Team goal: Get this agreed change built and released.",
+  "A morning booking is printed with an evening entry time. Team goal: Catch this wrong result in testing before the next release.",
+  "Reception staff repeatedly call IT to reconnect visitor badge printers. Team goal: Reduce the number of times support has to step in.",
+  "The company wants its own visitor sign-in screen to retire per-reception licences. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Lab equipment sharing",
+  "External researchers can view confidential booking notes from other groups. Team goal: Protect the information from people outside the authorised group.",
+  "Instrument calendars rely on fragile links between old databases. Team goal: Make the old system easier to change.",
+  "Approved equipment waitlists are still awaiting implementation. Team goal: Move the approved work off the waiting list.",
+  "A two-hour reservation blocks only the first hour. Team goal: Correct the behaviour and test the same case again.",
+  "Researchers repeatedly ask support to restore the instrument status feed. Team goal: Handle this recurring request automatically.",
+  "The lab wants to own the reservation workflow now billed per instrument. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "Road tolling",
+  "Contract staff can access full vehicle histories outside their assigned route. Team goal: Limit access to the people who still need it.",
+  "Tariff software uses a retired platform that makes rule changes costly. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved multi-vehicle account features are waiting for delivery. Team goal: Give the waiting feature a delivery slot.",
+  "One crossing generates two toll charges. Team goal: Make sure the software gives the expected result next time.",
+  "Operators repeatedly request help reconnecting roadside displays. Team goal: Restore the service automatically when this happens again.",
+  "The operator wants an owned exemption approval tool to retire a per-lane subscription. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Sports equipment sales",
+  "A shop assistant can view customer records after leaving the business. Team goal: Keep private information in the right hands.",
+  "A legacy catalogue needs duplicate edits to add one equipment size. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved custom fitting appointments are waiting to be built. Team goal: Help the team deliver what has already been approved.",
+  "Ordering a left-handed club sends a right-handed selection to fulfilment. Team goal: Make the result match the business rule.",
+  "Stores repeatedly ask support to restart stock synchronisation. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The retailer wants to own its warranty registration form and end per-store licence fees. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Broadcast scheduling",
+  "Freelancers can download unreleased programme schedules after contracts close. Team goal: Check permissions before anyone else sees the records.",
+  "Schedule generation depends on a discontinued desktop application. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved regional scheduling features remain unbuilt. Team goal: Get this agreed change built and released.",
+  "A programme ending on the hour appears to overlap its successor. Team goal: Catch this wrong result in testing before the next release.",
+  "Operators repeatedly ask IT to restart the studio schedule display. Team goal: Reduce the number of times support has to step in.",
+  "The broadcaster wants an owned caption approval workflow to retire per-editor seats. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "Meal subscriptions",
+  "One subscriber can see another’s delivery instructions. Team goal: Protect the information from people outside the authorised group.",
+  "A legacy menu engine makes adding a dietary rule require several duplicate edits. Team goal: Make the old system easier to change.",
+  "Approved pause-and-resume options await development. Team goal: Move the approved work off the waiting list.",
+  "Skipping one week cancels all future deliveries. Team goal: Correct the behaviour and test the same case again.",
+  "Customers repeatedly ask support for copies of invoices already generated. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The firm wants to own its survey workflow and retire a paid survey add-on. Team goal: Bring the function in-house so the paid tool can be retired."
+ ],
+ [
+  "School transport",
+  "Former drivers still see pupils’ pickup addresses. Team goal: Limit access to the people who still need it.",
+  "Route planning relies on an unsupported mapping format. Team goal: Replace the outdated part so future updates take less work.",
+  "Approved sibling pickup coordination is waiting to be built. Team goal: Give the waiting feature a delivery slot.",
+  "A pupil absent today appears on the final boarding count. Team goal: Make sure the software gives the expected result next time.",
+  "Dispatch repeatedly asks IT to resume a paused vehicle feed. Team goal: Restore the service automatically when this happens again.",
+  "The school wants an owned pass generator to replace its per-bus licence. Team goal: Own this workflow and remove its recurring software fee."
+ ],
+ [
+  "Theatre production",
+  "Guest accounts expose performers’ private contracts. Team goal: Keep private information in the right hands.",
+  "The cue editor depends on an outdated device driver. Team goal: Simplify the existing setup before the next upgrade.",
+  "Approved understudy scheduling is still waiting for engineering time. Team goal: Help the team deliver what has already been approved.",
+  "Moving a scene shifts its sound cue to the wrong act. Team goal: Make the result match the business rule.",
+  "Stage crews repeatedly ask support to reconnect rehearsal monitors. Team goal: Let staff resolve this routine issue without another call to IT.",
+  "The theatre wants its own costume checkout workflow to retire per-crew subscriptions. Team goal: Replace the subscription with a capability the business owns."
+ ],
+ [
+  "Equipment leasing",
+  "A dealer can view contracts belonging to an unrelated customer. Team goal: Check permissions before anyone else sees the records.",
+  "Old contract templates rely on scripts that only run on one workstation. Team goal: Reduce the effort needed to maintain the current system.",
+  "Approved early-return quotes are waiting for a delivery slot. Team goal: Get this agreed change built and released.",
+  "An early return adds the deposit twice to the final statement. Team goal: Catch this wrong result in testing before the next release.",
+  "Agents repeatedly ask support to resend already-issued handover forms. Team goal: Give people a self-service way to get what they keep asking IT for.",
+  "The lender wants to build an owned renewal tracker and retire its per-dealer licence. Team goal: Keep the useful feature while ending dependence on paid seats."
+ ],
+ [
+  "VYBE event operations",
+  "An open crew roster exposes volunteers’ personal phone numbers. Team goal: Protect the information from people outside the authorised group.",
+  "The check-in tool needs an outdated spreadsheet macro to load booth lists. Team goal: Make the old system easier to change.",
+  "Approved team-booking features are waiting for developers. Team goal: Move the approved work off the waiting list.",
+  "A team completing six booths receives credit for five. Team goal: Correct the behaviour and test the same case again.",
+  "Crew members repeatedly ask IT to reconnect the badge printer after breaks. Team goal: Handle this recurring request automatically.",
+  "The organisers want an owned booth check-in form to retire a per-counter subscription. Team goal: Bring the function in-house so the paid tool can be retired."
+ ]
+];
+const clues=[
+ ['Ask who should still be allowed to see or use this information.', 'Zero Vulnerability protects access. Zero Defects fits when an authorised user gets an incorrect result.'],
+ ['Look for an old design or tool that makes the next change difficult.', 'Zero Tech Debt improves the foundation. Zero Backlog fits when approved new work is waiting for delivery.'],
+ ['Is a new capability already agreed, but still waiting to be delivered?', 'Zero Backlog clears waiting development work. Zero Tickets deals with repeated requests to keep an existing service running.'],
+ ['Compare what the software should do with what it actually does.', 'Zero Defects fixes incorrect behaviour. Zero Tickets fits a recurring service problem with a known recovery step.'],
+ ['What action does support have to repeat to restore or provide a service?', 'Zero Tickets removes repeated support work. Zero Defects fits when the software produces a wrong result.'],
+ ['What paid product would the organisation be able to retire?', 'Zero License targets a paid software dependency. Zero Tech Debt targets the burden of maintaining old technology.']
+];
+const memoryKey='vybe-zerovity-current-scenario';
+function savedIndex(){try{const n=Number(sessionStorage.getItem(memoryKey));return Number.isInteger(n)&&n>=0&&n<60?n:0}catch{return 0}}
+const app=document.getElementById('app');
+const shuffle=items=>{
+  const result=[...items];
+  for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+  return result;
+};
+app.innerHTML='<h1>Zerovity Quest</h1><details open><summary><b>Read about the six Zeroes</b></summary><p>Zerovity™ is Hexaware’s AI delivery layer for the Zero Friction Enterprise. Read the six goals below, then decide which goal best fits each case.</p><div class="grid">'+pillars.map(([name,meaning])=>'<div class="card"><strong>'+name+'</strong><p>'+meaning+'</p></div>').join('')+'</div></details><section id="board"></section>';
+const board=document.getElementById('board');
+let index=savedIndex(), order=[], matches=[], checked=false;
+function showScenario(){
+  const [title,...cases]=scenarios[index];
+  order=shuffle([0,1,2,3,4,5]);
+  matches=Array(6).fill(-1);
+  checked=false;
+  board.innerHTML='<div class="sheet"><span>Scenario '+(index+1)+' of 60</span><h2 tabindex="-1">'+title+'</h2><p>Your team is reviewing '+title.toLowerCase()+'. For each report, ask “What would success look like?” Choose one Zero per report. Open a clue whenever two answers feel close. Choosing a Zero already in use swaps the two matches.</p></div><div id="rows"></div><div class="row controls"><button class="go" id="check">Check matches</button><span id="status" role="status">0 of 6 matched</span></div><div class="row"><button id="next" disabled>Next →</button></div>';
+  const rows=board.querySelector('#rows');
+  order.forEach((key,i)=>{
+    const row=document.createElement('div');
+    row.className='match';
+    row.innerHTML='<b>'+String.fromCharCode(65+i)+'</b><label for="m'+i+'">'+cases[key].replace(' Team goal: ','<br><strong>Team goal</strong> · ')+'</label><select id="m'+i+'"><option value="-1">Choose a Zero</option>'+pillars.map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select><span class="mark" hidden></span>';
+    const help=document.createElement('details');
+    help.style.gridColumn='2/-1';
+    help.style.margin='0';
+    help.innerHTML='<summary>Need a clue?</summary><p>'+clues[key][0]+'</p>';
+    row.append(help);
+    row.querySelector('select').onchange=e=>{
+      const target=Number(e.target.value);
+      const previous=matches.indexOf(target);
+      if(target>=0 && previous>=0 && previous!==i){
+        matches[previous]=matches[i];
+        board.querySelector('#m'+previous).value=String(matches[i]);
+      }
+      matches[i]=Number(e.target.value);
+      update();
+    };
+    rows.append(row);
+  });
+  board.querySelector('#check').onclick=check;
+  board.querySelector('#next').onclick=()=>{if(!checked)return;index=(index+1)%scenarios.length;try{sessionStorage.setItem(memoryKey,String(index))}catch{}showScenario();board.querySelector('h2').focus()};
+}
+function update(){
+  const used=new Set(matches.filter(v=>v>=0));
+  board.querySelector('#status').textContent=used.size+' of 6 matched';
+}
+function check(){
+  if(checked)return;
+  const missing=matches.indexOf(-1);
+  if(missing>=0){board.querySelector('#status').textContent='Choose a Zero for each case before checking.';board.querySelector('#m'+missing).focus();return}
+  checked=true;
+  let score=0;
+  board.querySelectorAll('.match').forEach((row,i)=>{
+    const right=matches[i]===order[i];
+    if(right)score++;
+    const mark=row.querySelector('.mark');
+    mark.classList.add(right?'good':'bad');
+    const goal=scenarios[index][order[i]+1].split('Team goal: ')[1];
+    mark.textContent=(right?'✓ Correct':'✗ Incorrect · Best match')+' · '+pillars[order[i]][0]+'. '+goal+' '+clues[order[i]][1];
+    row.querySelector('select').disabled=true;
+  });
+  board.querySelector('#next').disabled=false;
+  board.querySelector('#check').disabled=true;
+  board.querySelector('#status').textContent=score+' of 6 correct. Review your matches above.';
+  document.getElementById('scoreTitle').textContent=score+' out of 6 correct';
+  document.getElementById('scoreDetail').textContent=(6-score)+' incorrect. Close this result to see the reason for each match.';
+  scoreBox.showModal();
+}
+const scoreBox=document.getElementById('scoreBox');
+for(const id of ['closeScore','seeReasons'])document.getElementById(id).onclick=()=>scoreBox.close();
+scoreBox.onclose=()=>{
+  const marks=board.querySelectorAll('.mark');
+  marks.forEach(mark=>mark.hidden=false);
+  marks[0].tabIndex=-1;
+  marks[0].focus();
+};
+showScenario();
+</script></html>

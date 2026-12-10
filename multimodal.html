@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimodal AI Agents | RapidX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211e31;background-color:#f6f3eb;background-image:radial-gradient(#c9c3bc .8px,transparent 1px);background-size:12px 12px;font:16px "Trebuchet MS",Arial,sans-serif}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,54px) 20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#b9a4fa;border:2px solid;border-radius:22px;padding:32px clamp(22px,4vw,52px);box-shadow:5px 5px #262134;min-height:190px;display:flex;align-items:center}.hero:after{content:'';position:absolute;right:-40px;inset-block:-140px;width:40%;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 16px,#9e87de 17px 18px);transform:rotate(-20deg)}h1{font:900 clamp(35px,5vw,70px)/.99 Arial,sans-serif;letter-spacing:-.066em;margin:0;max-width:74%}h1 em{font-style:normal;color:#38216f}canvas{width:23%;max-width:184px;image-rendering:pixelated;position:absolute;right:5%;transform:rotate(6deg)}.panel{margin-top:23px;background:#fffdf7;border:2px solid;border-radius:19px;box-shadow:5px 5px #262134;padding:clamp(20px,3vw,38px)}.meta,.actions,.pnav{display:flex;align-items:center;gap:12px}.meta{justify-content:space-between}.pill,.count,label,h3{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}.pill{padding:7px 11px;border:1.5px solid;border-radius:6px;background:#e1f6a0}.track{display:flex;gap:4px;margin:15px 0 24px}.track i{height:5px;flex:1;border-radius:2px;background:#e5e0e9}.track .done{background:#8160c7}.track .current{background:#302244}h2{font:700 clamp(20px,2.2vw,29px)/1.32 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px;white-space:pre-line}.setup{white-space:pre-line;font-size:17px;line-height:1.55;margin-bottom:14px}.setup:empty{display:none}label{display:block;margin:8px 0}.actions{justify-content:space-between;flex-wrap:wrap;margin-top:18px}textarea{resize:vertical;width:100%;min-height:83px;background:#f6f3fc;border:1.5px solid #9f94ad;border-radius:10px;padding:14px;font:inherit;color:inherit}button{cursor:pointer;font:700 15px inherit;font-family:inherit;font-size:15px;font-weight:bold;background:#fffdf7;color:inherit;border:1.5px solid;border-radius:9px;padding:12px 16px}button:hover:enabled{transform:translateY(-1px)}button:disabled{opacity:.35;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #713ad0;outline-offset:3px}#next,#again{background:#30263e;color:white}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border:1px solid #adc08e}#end{text-align:center;padding:48px 20px}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 13px}.hero{min-height:144px;padding:23px 18px}h1{max-width:79%;font-size:37px}canvas{right:2%;width:18%}.panel{padding:18px 15px}.pnav{gap:5px}button{padding:10px}.count{font-size:10px}.actions{gap:8px}}
+#options{display:grid;gap:9px}#options button{text-align:left;display:flex;align-items:center;gap:12px;background:#f7f3ff;font-weight:500;line-height:1.4}#options b{background:#e6dafc;border-radius:5px;padding:4px 8px}#options button:disabled{opacity:1}#options .right{background:#e3f4b9}#options .wrong{background:#ffe1e4}#feedback{font-size:14px}dialog{max-width:min(440px,88vw);padding:32px;text-align:center;border:2px solid;border-radius:20px;background:#e2f5a8;color:#30263e;box-shadow:7px 7px #30263e}dialog::backdrop{background:#241832aa}.spark{font-size:38px;color:#7153b7;margin-bottom:10px}#reading{max-width:78ch;margin-inline:auto}#reading p{line-height:1.55}#reading h3{font:700 19px/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:22px 0 4px}#reading h3+p{margin-top:5px}#reading a{color:#513686}#reading footer{border-top:1px solid #c8bce0;margin-top:22px}#begin{background:#30263e;color:white}button{min-height:44px}@media(max-width:600px){#begin{width:100%}.actions{display:grid;grid-template-columns:1fr}.pnav{display:grid;grid-template-columns:1fr 1fr}#options button{font-size:16px;line-height:1.45}.panel{overflow-wrap:anywhere}dialog{margin:auto}} #reading{max-width:100%;margin:20px auto 0}#reading img{display:block;width:100%;height:auto;background:white;margin-bottom:10px;border:1px solid #b7aeca;border-radius:8px}#reading a{display:inline-flex;align-items:center;min-height:44px} @media(max-width:600px){#reading{margin-left:-8px;margin-right:-8px;max-width:none}} 
+#reading{max-width:82ch;margin:20px auto 0;padding:0 2px}
+#reading .lead{font:700 clamp(20px,2.5vw,27px)/1.4 Arial,sans-serif;color:#38216f}
+#reading h2{margin-top:30px;margin-bottom:10px;color:#38216f}
+#reading h3{margin-top:19px}
+#reading p,#reading li{line-height:1.65}
+#reading ol{padding-left:24px}
+#reading li{margin:8px 0}
+#begin{margin:20px 0 5px}
+@media(max-width:600px){#reading{margin-left:0;margin-right:0;max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Explore<br><em>Multimodal Agents</em></h1><canvas aria-hidden="true" width="104" height="88"></canvas></header>
+<article aria-label="Multimodal AI Agents learning content" id="reading" tabindex="-1">
+<div class="intro-copy">
+<p class="lead">Something big is changing how businesses plan and grow—and most leaders don’t even see it coming yet.</p>
+<p>Every business today faces the same challenge: too much data, too little time, and systems that rarely talk to each other. Teams waste hours switching between tools, customers drop off mid-journey, and productivity flatlines.</p>
+<p>As per the article’s analysis, companies relying only on single-input systems see a 37% drop in task accuracy and lose nearly 18% of potential conversions each quarter.</p>
+<p>That is where multimodal AI agents change the entire picture. They process text, voice, images, and actions together, creating one connected workflow that works smarter, not harder. Businesses using these systems have seen project delivery improve by 29% in just two months.</p>
+<p>Today, we explore how multimodal AI agent systems are becoming a practical solution for startups and enterprises—and how the right AI development partner can turn this shift into measurable growth.</p>
+</div>
+<h2>What are Multimodal AI Agents?</h2>
+<p>Multimodal AI agents are advanced artificial intelligence systems that can simultaneously process and interpret different types of data, including text, images, audio, video, and sensor information.</p>
+<p>By integrating these inputs, they build richer contextual understanding and enable more natural, human-like interactions across applications and environments.</p>
+<h2>How Multimodal AI Agents Work</h2>
+<p>Multimodal AI agents process and integrate different data types to understand context and make decisions. Their workflow can be understood in four stages:</p>
+<ol>
+<li><strong>Gather inputs:</strong> The agent collects text, images, audio, video, and sensor data. Each type is processed by specialized models.</li>
+<li><strong>Encode and combine:</strong> Data from each modality is encoded and combined into a comprehensive representation.</li>
+<li><strong>Apply fusion:</strong> Fusion techniques merge the different data streams to create a richer understanding.</li>
+<li><strong>Reason and respond:</strong> The agent uses the integrated inputs for reasoning and decision-making, allowing it to adapt and respond in real time.</li>
+</ol>
+<h2>8 Benefits of Multimodal AI Agents for Startups and Enterprises</h2>
+<p>By combining text, images, audio, and video, multimodal AI agents can understand and interact with the world in a way that resembles human cognition. This can improve efficiency, deepen customer insights, and create a competitive advantage.</p>
+<h3>1. Improved Customer Understanding</h3>
+<p>By analyzing a customer’s tone of voice, facial expressions in support videos, and written text together, agents can identify nuanced sentiment and intent beyond the capabilities of text-only systems. This can lead to more empathetic and accurate responses.</p>
+<h3>2. Hyper-Personalized User Experiences</h3>
+<p>Agents can customize interactions using multiple data points. For example, a user can show a picture of a broken part and describe the issue verbally; the agent can then provide a relevant tutorial video and help order a replacement.</p>
+<h3>3. Increased Operational Efficiency</h3>
+<p>An agent can transcribe a meeting (audio-to-text), summarize it with action items (text), and create a presentation deck (text-to-image/design), reducing manual effort across departments.</p>
+<h3>4. Superior Data Synthesis and Insight Generation</h3>
+<p>Agents can identify connections among unstructured data such as product images, audio clips of customer reviews, and sales report charts. This can reveal hidden trends, such as a visual defect associated with a specific complaint.</p>
+<h3>5. Breaking Down Communication and Accessibility Barriers</h3>
+<p>An agent can translate spoken words into written text in another language, generate an image from a verbal description for visually impaired users, or create subtitles for video content—making services more inclusive and globally accessible.</p>
+<h3>6. Advanced Content Creation and Automation</h3>
+<p>A multimodal agent can generate marketing materials from a prompt combining a mood board (images), a voice brief (audio), and a text outline. This can accelerate cohesive, multi-format campaigns.</p>
+<h3>7. Improved Risk Management and Security</h3>
+<p>An agent can analyze security footage (video), access logs (text), and unusual sound alerts (audio) together to identify potential security threats more accurately and help protect physical and digital assets.</p>
+<h2>Applications and Use Cases of Multimodal AI Agents</h2>
+<p>Multimodal AI agents integrate and analyze different data types to improve decision-making and automation across industries.</p>
+<h3>1. Healthcare</h3><p>Agents can assist diagnosis by combining medical images, patient records, and clinical notes, supporting personalized treatment plans and improved telemedicine analytics.</p>
+<h3>2. Autonomous Vehicles</h3><p>They can enhance navigation and safety by combining data from sensors, cameras, radar, and traffic reports to support real-time decisions.</p>
+<h3>3. Customer Service</h3><p>Agents can analyze voice tone, facial expressions, and text to facilitate personalized responses and quicker issue resolution.</p>
+<h3>4. Retail</h3><p>They can create personalized shopping experiences by examining images, browsing history, and social media activity to provide tailored product recommendations.</p>
+<h3>5. Manufacturing and Security</h3><p>Agents can predict equipment failures using visual and sensor data, and detect security threats by processing audio and video inputs.</p>
+<h2>Five Business Examples of Multimodal AI Agents</h2>
+<h3>1. Google</h3><p>Gemini is described as inherently multimodal, enabling agents to understand and combine text, code, images, and audio for advanced search and assistance.</p>
+<h3>2. OpenAI</h3><p>GPT-4V enables agents to process text and images, supporting tasks such as analyzing complex diagrams and describing photos for people who are visually impaired.</p>
+<h3>3. Microsoft</h3><p>Microsoft integrates multimodal AI into its Copilot ecosystem, allowing agents to reason over documents, spreadsheets, and presentations to increase productivity in applications such as Word and Excel.</p>
+<h3>4. Amazon</h3><p>Alexa combines voice, vision, and contextual understanding to create more natural and proactive interactions in smart-home settings.</p>
+<h3>5. Meta</h3><p>Meta applies multimodal AI to content understanding and moderation, analyzing images, videos, and text together to identify harmful content more effectively.</p>
+<h2>The Exciting Future of Multimodal AI Agents</h2>
+<p>The future points toward more contextual and human-like interactions. Autonomous AI agents may plan and execute complex, multi-step tasks across digital and physical environments.</p>
+<p>These agents could become proactive personal assistants integrated into workflows and devices. They may reason, learn from minimal feedback, and collaborate with other specialized AIs to solve problems in real time—transforming productivity and creativity.</p>
+<h2>What Lies Ahead for Your Business?</h2>
+<p>The journey into the future of business is increasingly multimodal. AI that can interpret different inputs and understand context can enable greater automation, customer insight, and operational intelligence. These capabilities offer a practical competitive advantage today.</p>
+<p>The source article closes by highlighting Vrinsoft Technology as an AI development partner, citing 15+ years of trust, 2K+ projects completed, and 900+ clients served.</p>
+</article>
+<button id="begin" type="button">Start the challenge →</button>
+<section class="panel" hidden="" id="play"><div class="meta"><span class="pill" id="kind"></span><span class="count" id="counter"></span></div><div aria-hidden="true" class="track"></div><div class="setup" id="setup"></div><h2 id="question" tabindex="-1"></h2><div aria-labelledby="question" id="options" role="group"></div><p id="feedback" role="status"></p><div class="actions"><div class="pnav"><button aria-label="Previous question" id="prev">← Back</button><button id="next"></button></div></div></section>
+<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p><button id="again">Back to content ↻</button></section>
+</main>
+<script>
+const bank=[{"setup": "Set 1 – Statistics, Claims and Precise Wording", "q": "The article attributes two negative outcomes to companies relying on single-input systems. Which pairing is correct?", "options": ["29% drop in task accuracy and 18% loss of potential conversions per quarter", "37% drop in task accuracy and 18% loss of potential conversions per quarter", "37% drop in task accuracy and 29% loss of potential conversions per year", "18% drop in task accuracy and 37% loss of potential conversions per quarter"], "correct": 1, "why": "The article states a 37% drop in task accuracy and nearly 18% loss of potential conversions each quarter."}, {"setup": "Set 1 – Statistics, Claims and Precise Wording", "q": "The 29% figure in the article refers specifically to:", "options": ["Improvement in customer retention over one quarter", "Improvement in task accuracy after adopting multimodal systems", "Improvement in project delivery within two months", "Reduction in time spent switching between tools"], "correct": 2, "why": "The article says project delivery improved by 29% in just two months."}, {"setup": "Set 1 – Statistics, Claims and Precise Wording", "q": "In the opening paragraph, which of the following is NOT one of the symptoms the article lists for the \"same challenge\" every business faces?", "options": ["Teams waste hours switching between tools", "Customers drop off mid-journey", "Productivity flatlines", "Data security incidents increase"], "correct": 3, "why": "The opening lists tool switching, customer drop-offs, and flat productivity—not security incidents."}, {"setup": "Set 1 – Statistics, Claims and Precise Wording", "q": "The article's formal definition of multimodal AI agents lists five input types. Which option matches that list exactly?", "options": ["Text, images, audio, video, and code", "Text, voice, images, actions, and sensors", "Text, images, audio, video, and sensor information", "Text, images, audio, documents, and spreadsheets"], "correct": 2, "why": "The definition lists text, images, audio, video, and sensor information."}, {"setup": "Set 2 – The Working Process", "q": "Which sequence correctly reflects the four-step working process described in the article?", "options": ["Gather inputs via specialized models → Encode and combine into one representation → Apply fusion techniques → Reason and decide in real time", "Apply fusion techniques → Gather inputs → Encode each modality → Reason and decide", "Encode each modality → Gather inputs via a single general model → Reason → Fuse outputs", "Gather inputs → Reason per modality → Fuse decisions → Encode final output"], "correct": 0, "why": "The article describes gathering inputs, encoding and combining them, applying fusion, then reasoning and deciding in real time."}, {"setup": "Set 2 – The Working Process", "q": "According to the article, what is the stated outcome of applying fusion techniques?", "options": ["Lower computational cost", "A richer understanding", "Faster model training", "Elimination of specialized models"], "correct": 1, "why": "Fusion merges different data streams to create a richer understanding."}, {"setup": "Set 2 – The Working Process", "q": "The article says the reasoning step allows agents to do what?", "options": ["Retrain themselves on new data", "Adapt and respond in real time", "Generate synthetic training data", "Replace human decision-makers entirely"], "correct": 1, "why": "Reasoning and decision-making based on integrated inputs allow agents to adapt and respond in real time."}, {"setup": "Set 2 – The Working Process", "q": "Which statement best describes how the article treats individual modalities before fusion?", "options": ["All modalities are converted to text and processed by one LLM", "Each modality is processed by its own specialized model, then encoded", "Only the dominant modality is processed; the rest provide metadata", "Modalities are processed sequentially in a fixed order: text, image, audio, video"], "correct": 1, "why": "The article says each type of input is processed by specialized models before encoding and integration."}, {"setup": "Set 3 – Benefits: Match the Scenario to the Benefit", "q": "An agent cross-references product images, audio clips of customer reviews, and sales report charts to discover that a visual defect correlates with a specific complaint. Which benefit does this illustrate?", "options": ["Improved Customer Understanding", "Hyper-Personalized User Experiences", "Superior Data Synthesis and Insight Generation", "Improved Risk Management and Security"], "correct": 2, "why": "This example connects multiple unstructured data sources to reveal a hidden trend."}, {"setup": "Set 3 – Benefits: Match the Scenario to the Benefit", "q": "In the \"Increased Operational Efficiency\" example, the article labels the third step (creating a presentation deck) as which modality transformation?", "options": ["Text-to-text", "Audio-to-text", "Text-to-image/design", "Image-to-text"], "correct": 2, "why": "The presentation deck is described as text-to-image/design."}, {"setup": "Set 3 – Benefits: Match the Scenario to the Benefit", "q": "Which input combination does the article give for \"Advanced Content Creation and Automation\"?", "options": ["A mood board (images), a voice brief (audio), and a text outline", "A brand guideline PDF, a product video, and customer reviews", "Security footage, access logs, and sound alerts", "A spoken sentence, a verbal description, and video subtitles"], "correct": 0, "why": "The article's example combines a mood board, voice brief, and text outline."}, {"setup": "Set 3 – Benefits: Match the Scenario to the Benefit", "q": "Under \"Breaking Down Communication and Accessibility Barriers,\" which is NOT one of the three capabilities listed?", "options": ["Translating a spoken sentence into written text in another language", "Generating an image from a verbal description for visually impaired users", "Creating subtitles for video content", "Converting sign language video into speech"], "correct": 3, "why": "The article lists translation, image generation from verbal descriptions, and video subtitles."}, {"setup": "Set 4 – Use Cases and Business Examples", "q": "The article lists four data sources for autonomous vehicles. Which option is the exact set?", "options": ["Sensors, cameras, LiDAR, and GPS", "Sensors, cameras, radar, and traffic reports", "Cameras, radar, GPS, and weather feeds", "Sensors, LiDAR, radar, and map data"], "correct": 1, "why": "The autonomous vehicle example combines sensors, cameras, radar, and traffic reports."}, {"setup": "Set 4 – Use Cases and Business Examples", "q": "Which company's example is explicitly tied to accessibility (describing photos for visually impaired individuals)?", "options": ["Google – Gemini", "Microsoft – Copilot", "OpenAI – GPT-4V", "Meta – content moderation"], "correct": 2, "why": "The OpenAI example says GPT-4V can describe photos for individuals who are visually impaired."}, {"setup": "Set 4 – Use Cases and Business Examples", "q": "Which modality list does the article attribute to Google's Gemini?", "options": ["Text, images, audio, and video", "Text, code, images, and audio", "Voice, vision, and contextual understanding", "Documents, spreadsheets, and presentations"], "correct": 1, "why": "The article attributes text, code, images, and audio to Gemini."}, {"setup": "Set 4 – Use Cases and Business Examples", "q": "The phrase \"voice, vision, and contextual understanding\" is used to describe which company's agents?", "options": ["Microsoft", "Google", "Amazon", "Meta"], "correct": 2, "why": "The article uses this phrase to describe Amazon's Alexa agents."}, {"setup": "Set 5 – Structure, Inference and Critical Reading", "q": "The article's heading promises \"8 Benefits,\" but how many benefits are actually enumerated in the body?", "options": ["6", "7", "8", "9"], "correct": 1, "why": "The body enumerates seven benefits, despite the heading promising eight."}, {"setup": "Set 5 – Structure, Inference and Critical Reading", "q": "Which use case is the only one that explicitly mentions two distinct outcomes drawn from two different modality pairings (visual + sensor for one outcome; audio + video for another)?", "options": ["Healthcare", "Customer Service", "Retail", "Manufacturing and Security"], "correct": 3, "why": "Manufacturing and Security covers equipment-failure prediction from visual and sensor data, and threat detection from audio and video."}, {"setup": "Set 5 – Structure, Inference and Critical Reading", "q": "According to the \"Exciting Future\" section, which capability is NOT listed for next-generation agents?", "options": ["Reasoning", "Learning from minimal feedback", "Collaborating with other specialized AIs", "Operating fully offline on edge devices"], "correct": 3, "why": "The section mentions reasoning, learning from minimal feedback, and collaboration with specialized AIs—not fully offline edge operation."}, {"setup": "Set 5 – Structure, Inference and Critical Reading", "q": "Which statement most accurately characterises the evidence behind the article's 37%, 18% and 29% figures?", "options": ["They are cited from a named third-party research report", "They are described as the author's own analysis, with no external source given", "They are drawn from a Gartner forecast referenced in the text", "They come from case studies of the five named companies"], "correct": 1, "why": "The opening says 'as per our analysis' and provides no named external research source."}];
+const $=id=>document.getElementById(id);
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+let round=[],pos=0;
+let usedQuestions=new Set();
+function start(){
+ let available=bank.map((_,i)=>i).filter(i=>!usedQuestions.has(i));
+ if(available.length<4){usedQuestions.clear();available=bank.map((_,i)=>i)}
+ const selected=shuffle(available).slice(0,4);
+ selected.forEach(id=>usedQuestions.add(id));
+ round=selected.map(id=>({id,order:shuffle([0,1,2,3]),choice:null,revealed:false,show:false}));
+ pos=0;
+ $('prev').hidden=false;$('end').hidden=true;$('play').hidden=false;
+ draw();
+}
+function score(){return round.filter(r=>r.choice===bank[r.id].correct).length}
+function draw(focus=false){
+ const r=round[pos],item=bank[r.id];
+ $('setup').textContent=item.setup;$('question').textContent=item.q;
+ $('kind').textContent=score()+' correct · Goal 3';$('counter').textContent='Question '+(pos+1)+' / '+round.length;
+ document.querySelector('.track').innerHTML=round.map((_,i)=>'<i class="'+(i===pos?'current':i<pos?'done':'')+'"></i>').join('');
+ const locked=r.choice!==null;
+ $('options').replaceChildren();
+ r.order.forEach((choice,i)=>{
+  const btn=document.createElement('button'),letter=document.createElement('b');
+  letter.textContent='ABCD'[i];btn.append(letter,document.createTextNode(item.options[choice]));btn.disabled=locked;
+  if(locked&&choice===item.correct)btn.className='right';
+  else if(r.choice===choice)btn.className='wrong';
+  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;draw();showResultIfComplete()};
+  $('options').append(btn);
+ });
+ $('feedback').textContent=r.choice===bank[r.id].correct
+  ?'Correct! +1 point. '+item.why
+  :r.choice!==null
+   ?'Incorrect. Correct answer: '+ 'ABCD'[r.order.indexOf(item.correct)]+'. '+item.why
+   :'Choose one answer.';
+ $('next').hidden=pos===round.length-1;$('prev').hidden=false;
+ $('prev').disabled=pos===0;$('next').disabled=!locked;
+ $('next').textContent=pos===round.length-1?'Finish ✓':'Next →';
+ if(focus){$('question').focus({preventScroll:true});$('play').scrollIntoView({block:'start'})}
+}
+$('prev').onclick=()=>{if(pos){pos--;draw(true)}};
+function showResultIfComplete(){
+ if(!$('end').hidden||!round.every(item=>item.choice!==null))return;
+ const correct=score();
+ $('finish').textContent=correct>=3?'Congratulations, you have cracked this booth!':'You did not pass this booth.';
+ $('summary').textContent=correct+' of '+round.length+' correct.';
+ $('end').hidden=false;$('next').hidden=true;$('prev').hidden=true;
+ $('finish').focus();
+}
+$('next').onclick=()=>{
+ if(pos<round.length-1){pos++;draw(true)}
+ else if(pos===round.length-1&&round.every(item=>item.choice!==null))showResultIfComplete();
+};
+$('again').onclick=()=>{
+ $('end').hidden=true;$('play').hidden=true;$('reading').hidden=false;$('begin').hidden=false;
+ window.scrollTo(0,0);$('reading').focus({preventScroll:true});
+};
+const c=document.querySelector('canvas').getContext('2d');
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
+// Pixel-art terminal sticker with a smiling screen and a stepped drop shadow.
+box(21,27,69,48,'#483364');box(15,20,69,48,'#251e37');box(10,25,79,38,'#251e37');box(15,25,69,38,'#dcf89d');box(19,29,61,29,'#312742');box(30,35,5,8,'#dcf89d');box(61,35,5,8,'#dcf89d');box(41,46,4,4,'#dcf89d');box(55,46,4,4,'#dcf89d');box(45,50,10,3,'#dcf89d');box(31,45,5,3,'#e5a3d4');box(64,45,5,3,'#e5a3d4');box(44,68,12,6,'#251e37');box(34,74,32,5,'#251e37');star(3,4,4,'#fff6dc');star(85,7,3,'#392852');star(92,66,3,'#fff6dc');
+start();
+$('begin').onclick=()=>{
+ $('reading').hidden=true;$('begin').hidden=true;$('play').hidden=false;
+ start();$('play').scrollIntoView({block:'start'});
+};
+</script>
+</body>
+</html>

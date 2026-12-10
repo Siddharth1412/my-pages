@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugging Face | RapidX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211e31;background-color:#f6f3eb;background-image:radial-gradient(#c9c3bc .8px,transparent 1px);background-size:12px 12px;font:16px "Trebuchet MS",Arial,sans-serif}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,54px) 20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#b9a4fa;border:2px solid;border-radius:22px;padding:32px clamp(22px,4vw,52px);box-shadow:5px 5px #262134;min-height:190px;display:flex;align-items:center}.hero:after{content:'';position:absolute;right:-40px;inset-block:-140px;width:40%;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 16px,#9e87de 17px 18px);transform:rotate(-20deg)}h1{font:900 clamp(35px,5vw,70px)/.99 Arial,sans-serif;letter-spacing:-.066em;margin:0;max-width:74%}h1 em{font-style:normal;color:#38216f}canvas{width:23%;max-width:184px;image-rendering:pixelated;position:absolute;right:5%;transform:rotate(6deg)}.panel{margin-top:23px;background:#fffdf7;border:2px solid;border-radius:19px;box-shadow:5px 5px #262134;padding:clamp(20px,3vw,38px)}.meta,.actions,.pnav{display:flex;align-items:center;gap:12px}.meta{justify-content:space-between}.pill,.count,label,h3{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}.pill{padding:7px 11px;border:1.5px solid;border-radius:6px;background:#e1f6a0}.track{display:flex;gap:4px;margin:15px 0 24px}.track i{height:5px;flex:1;border-radius:2px;background:#e5e0e9}.track .done{background:#8160c7}.track .current{background:#302244}h2{font:700 clamp(20px,2.2vw,29px)/1.32 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px;white-space:pre-line}.setup{white-space:pre-line;font-size:17px;line-height:1.55;margin-bottom:14px}.setup:empty{display:none}label{display:block;margin:8px 0}.actions{justify-content:space-between;flex-wrap:wrap;margin-top:18px}textarea{resize:vertical;width:100%;min-height:83px;background:#f6f3fc;border:1.5px solid #9f94ad;border-radius:10px;padding:14px;font:inherit;color:inherit}button{cursor:pointer;font:700 15px inherit;font-family:inherit;font-size:15px;font-weight:bold;background:#fffdf7;color:inherit;border:1.5px solid;border-radius:9px;padding:12px 16px}button:hover:enabled{transform:translateY(-1px)}button:disabled{opacity:.35;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #713ad0;outline-offset:3px}#next,#again{background:#30263e;color:white}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border:1px solid #adc08e}#end{text-align:center;padding:48px 20px}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 13px}.hero{min-height:144px;padding:23px 18px}h1{max-width:79%;font-size:37px}canvas{right:2%;width:18%}.panel{padding:18px 15px}.pnav{gap:5px}button{padding:10px}.count{font-size:10px}.actions{gap:8px}}
+#options{display:grid;gap:9px}#options button{text-align:left;display:flex;align-items:center;gap:12px;background:#f7f3ff;font-weight:500;line-height:1.4}#options b{background:#e6dafc;border-radius:5px;padding:4px 8px}#options button:disabled{opacity:1}#options .right{background:#e3f4b9}#options .wrong{background:#ffe1e4}#feedback{font-size:14px}dialog{max-width:min(440px,88vw);padding:32px;text-align:center;border:2px solid;border-radius:20px;background:#e2f5a8;color:#30263e;box-shadow:7px 7px #30263e}dialog::backdrop{background:#241832aa}.spark{font-size:38px;color:#7153b7;margin-bottom:10px}#reading{max-width:78ch;margin-inline:auto}#reading p{line-height:1.55}#reading h3{font:700 19px/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:22px 0 4px}#reading h3+p{margin-top:5px}#reading a{color:#513686}#reading footer{border-top:1px solid #c8bce0;margin-top:22px}#begin{background:#30263e;color:white}button{min-height:44px}@media(max-width:600px){#begin{width:100%}.actions{display:grid;grid-template-columns:1fr}.pnav{display:grid;grid-template-columns:1fr 1fr}#options button{font-size:16px;line-height:1.45}.panel{overflow-wrap:anywhere}dialog{margin:auto}} #reading{max-width:100%;margin:20px auto 0}#reading img{display:block;width:100%;height:auto;background:white;margin-bottom:10px;border:1px solid #b7aeca;border-radius:8px}#reading a{display:inline-flex;align-items:center;min-height:44px} @media(max-width:600px){#reading{margin-left:-8px;margin-right:-8px;max-width:none}} 
+#reading{max-width:82ch;margin:20px auto 0;padding:0 2px}
+#reading .lead{font:700 clamp(20px,2.5vw,27px)/1.4 Arial,sans-serif;color:#38216f}
+#reading h2{margin-top:30px;margin-bottom:10px;color:#38216f}
+#reading h3{margin-top:19px}
+#reading p,#reading li{line-height:1.65}
+#reading ol,#reading ul{padding-left:24px}
+#reading li{margin:8px 0}
+#reading table{width:100%;margin:10px 0}#reading th,#reading td{border-color:#b7aeca;vertical-align:top}#reading th{background:#efe9fb}
+#reading blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid #8160c7;background:#f3eefc;border-radius:8px;font-weight:700;color:#38216f}
+#begin{margin:20px 0 5px}
+@media(max-width:600px){#reading{margin-left:0;margin-right:0;max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Explore<br><em>Hugging Face</em></h1><canvas aria-hidden="true" width="104" height="88"></canvas></header>
+<article aria-label="Hugging Face learning content" id="reading" tabindex="-1">
+<div class="intro-copy">
+<p class="lead">1. What is Hugging Face?</p>
+<p>Hugging Face is an open-source AI platform and ecosystem that allows developers, researchers and businesses to discover, use, share and build Artificial Intelligence models.</p>
+<blockquote>In simple terms, think of Hugging Face as GitHub for AI models.</blockquote>
+<p>Just as GitHub allows developers to share and reuse code, Hugging Face allows users to access and reuse pre-trained AI models, datasets and applications instead of building everything from scratch.</p>
+<p>It is not a single AI model like ChatGPT but a complete ecosystem of AI tools, libraries and resources that simplifies AI development.</p>
+<p>Its primary objective is to make machine learning and generative AI more accessible through open collaboration and reusable resources.</p>
+</div>
+<h2>2. Key components of Hugging Face</h2>
+<p>Hugging Face offers several important components that support different stages of AI development.</p>
+<table>
+<tr><th>Component</th><th>Purpose</th></tr>
+<tr><td>Hugging Face Hub</td><td>Central repository to discover, download and share AI models, datasets and applications.</td></tr>
+<tr><td>Models</td><td>Pre-trained AI systems designed for tasks such as text generation, translation, summarisation and image recognition.</td></tr>
+<tr><td>Datasets</td><td>Collections of data used to train, test and evaluate AI models.</td></tr>
+<tr><td>Spaces</td><td>Platform to build and host interactive AI applications and demos.</td></tr>
+<tr><td>Transformers</td><td>Library used to load, run and fine-tune pre-trained AI models.</td></tr>
+<tr><td>Tokenizers</td><td>Convert text into smaller units called tokens that AI models can process.</td></tr>
+</table>
+<p>For example, a developer looking to build a chatbot can explore the Hugging Face Hub, select a suitable language model, use the Transformers library to run it and create an interactive demonstration using Spaces.</p>
+<h2>3. How does Hugging Face work?</h2>
+<p>Consider an example where an organisation wants to build an AI-powered tool to analyse employee feedback. The typical workflow is:</p>
+<ol>
+<li><strong>Identify the use case:</strong> Decide what the AI application should accomplish, such as identifying positive, negative or neutral feedback.</li>
+<li><strong>Select a model:</strong> Search the Hugging Face Hub for a suitable pre-trained sentiment analysis model.</li>
+<li><strong>Load the model:</strong> Use the Transformers library to access and run the selected model.</li>
+<li><strong>Inference:</strong> Provide employee feedback as input and receive a prediction as output.</li>
+<li><strong>Evaluation:</strong> Check the accuracy and reliability of the predictions using appropriate metrics.</li>
+<li><strong>Fine-tuning (optional):</strong> Further train the existing model using organisation-specific data to improve its suitability.</li>
+<li><strong>Deployment:</strong> Make the model available through an API or an interactive application using Spaces or Inference Endpoints.</li>
+</ol>
+<p>This workflow allows developers to move from an existing AI model to a functional application without necessarily developing and training a model from scratch.</p>
+<h2>4. Important AI concepts associated with Hugging Face</h2>
+<p>Understanding these concepts helps explain how modern AI models work.</p>
+<ul>
+<li><strong>Pre-trained Model:</strong> An AI model that has already learned patterns from existing training data and can be reused for different tasks.</li>
+<li><strong>Inference:</strong> Using an already-trained model to generate predictions, answers or responses based on new input.</li>
+<li><strong>Fine-tuning:</strong> Further training an existing model using specific data to adapt it to a particular requirement or business domain.</li>
+<li><strong>Embeddings:</strong> Numerical representations of text or other data that capture semantic meaning. They are commonly used in semantic search and recommendation systems.</li>
+<li><strong>RAG (Retrieval-Augmented Generation):</strong> An approach where relevant information is retrieved from external documents or databases before an AI model generates an answer. Hugging Face provides models and libraries that can support RAG implementations.</li>
+<li><strong>Quantization:</strong> Reducing the numerical precision of model weights to improve memory efficiency and potentially speed up model execution.</li>
+<li><strong>LLM (Large Language Model):</strong> An AI model trained on large amounts of text to understand and generate human-like language. Hugging Face hosts many open and accessible LLMs.</li>
+</ul>
+<h2>5. Hugging Face vs ChatGPT vs OpenAI API</h2>
+<p>These three are related to AI but serve different purposes.</p>
+<table>
+<tr><th>Aspect</th><th>Hugging Face</th><th>ChatGPT</th><th>OpenAI API</th></tr>
+<tr><td>What is it?</td><td>AI development ecosystem</td><td>AI conversational application</td><td>AI model access platform</td></tr>
+<tr><td>Primary purpose</td><td>Discover, use and share models</td><td>Interact with AI</td><td>Integrate AI into applications</td></tr>
+<tr><td>Model availability</td><td>Multiple providers and community models</td><td>OpenAI models</td><td>OpenAI models</td></tr>
+<tr><td>Customisation</td><td>Supports model fine-tuning and adaptation</td><td>Application-level customisation</td><td>Supports available model customisation options</td></tr>
+<tr><td>Usage</td><td>Model development and deployment</td><td>AI-powered conversations and tasks</td><td>Application development and integration</td></tr>
+</table>
+<p>They are not necessarily competitors and can complement each other in enterprise AI solutions.</p>
+<p>For example, a developer could use a Hugging Face embedding model for document search and an LLM through an API to generate answers based on the retrieved information.</p>
+<h2>6. Real-world applications of Hugging Face</h2>
+<p>Hugging Face supports a wide range of AI use cases across different industries.</p>
+<ul>
+<li><strong>AI chatbots and virtual assistants:</strong> Build conversational systems that answer user queries.</li>
+<li><strong>Document summarisation:</strong> Convert lengthy reports, policies and documents into concise summaries.</li>
+<li><strong>Sentiment analysis:</strong> Identify positive, negative or neutral customer and employee feedback.</li>
+<li><strong>Language translation:</strong> Translate content between different languages.</li>
+<li><strong>Speech recognition:</strong> Convert audio recordings and conversations into text.</li>
+<li><strong>Image recognition and generation:</strong> Identify objects in images or generate new images using suitable models.</li>
+<li><strong>Enterprise knowledge assistants:</strong> Combine Hugging Face models with RAG to build assistants that answer questions using internal company documents.</li>
+</ul>
+<h2>7. Advantages and limitations</h2>
+<h3>Advantages</h3>
+<ol>
+<li><strong>Accessibility:</strong> Provides thousands of existing AI models and datasets.</li>
+<li><strong>Cost efficiency:</strong> Reusing pre-trained models can reduce development time and training costs.</li>
+<li><strong>Flexibility:</strong> Models can be downloaded, customised, fine-tuned and integrated into applications.</li>
+<li><strong>Open collaboration:</strong> Developers and researchers can share resources and contribute to the community.</li>
+<li><strong>Multiple AI capabilities:</strong> Supports NLP, computer vision, audio processing and generative AI.</li>
+</ol>
+<h3>Limitations</h3>
+<ol>
+<li><strong>Model selection:</strong> Finding the right model requires technical understanding and evaluation.</li>
+<li><strong>Computational requirements:</strong> Large models can require powerful GPUs and substantial memory.</li>
+<li><strong>Accuracy:</strong> Pre-trained models can produce incorrect or biased results.</li>
+<li><strong>Integration complexity:</strong> Production deployment requires additional engineering and infrastructure.</li>
+<li><strong>Licensing and security:</strong> Model licences, data privacy and usage restrictions must be reviewed before business integration.</li>
+</ol>
+<h2>9. Key takeaways</h2>
+<p>Hugging Face is much more than a collection of AI models. It is an ecosystem that simplifies the complete AI development lifecycle, from discovering and experimenting with pre-trained models to fine-tuning, evaluating and deploying them.</p>
+<p>The most important concepts to remember are:</p>
+<ul>
+<li><strong>Hub:</strong> Discover and share AI resources.</li>
+<li><strong>Models:</strong> Perform specific AI tasks.</li>
+<li><strong>Datasets:</strong> Provide data for training and evaluation.</li>
+<li><strong>Transformers:</strong> Load and work with AI models.</li>
+<li><strong>Tokenizers:</strong> Prepare text for model processing.</li>
+<li><strong>Inference:</strong> Generate predictions using trained models.</li>
+<li><strong>Fine-tuning:</strong> Adapt models to specific requirements.</li>
+<li><strong>RAG:</strong> Combine information retrieval with AI-generated responses.</li>
+<li><strong>Spaces:</strong> Build and demonstrate interactive AI applications.</li>
+</ul>
+<blockquote>Final takeaway: Hugging Face makes AI development more accessible by providing ready-to-use models, datasets, libraries and deployment tools. Instead of building AI solutions from scratch, developers can leverage existing models, customise them when required and integrate them into real-world business applications.</blockquote>
+</article>
+<button id="begin" type="button">Start the challenge →</button>
+<section class="panel" hidden="" id="play"><div class="meta"><span class="pill" id="kind"></span><span class="count" id="counter"></span></div><div aria-hidden="true" class="track"></div><div class="setup" id="setup"></div><h2 id="question" tabindex="-1"></h2><div aria-labelledby="question" id="options" role="group"></div><p id="feedback" role="status"></p><div class="actions"><div class="pnav"><button aria-label="Previous question" id="prev">← Back</button><button id="next"></button></div></div></section>
+<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p><button id="again">Back to content ↻</button></section>
+</main>
+<script>
+const bank=[
+{"setup":"","q":"An organisation wants to build a chatbot but does not want to train an AI model from scratch. Which Hugging Face capability would be the most appropriate starting point?","options":["Hugging Face Spaces to create the model architecture","Hugging Face Hub to discover an existing pre-trained model","Datasets to automatically generate chatbot responses","D. Tokenizers to train a language model"],"correct":1,"why":"The Hub is the central repository for discovering and downloading existing pre-trained models."},
+{"setup":"","q":"A developer downloads a model that performs well on general customer reviews but poorly on internal company feedback. What is the most appropriate next step?","options":["Replace the tokenizer with any available tokenizer","Use quantization to improve the model's domain knowledge","Fine-tune the model using labelled company-specific feedback","Deploy the model through Spaces without modifications"],"correct":2,"why":"Fine-tuning adapts an existing model to a particular requirement or business domain using specific data."},
+{"setup":"","q":"Which statement most accurately describes the relationship between Hugging Face and ChatGPT?","options":["Both are individual large language models","Hugging Face is an ecosystem, whereas ChatGPT is an AI conversational application","ChatGPT is a dataset hosted by Hugging Face","Hugging Face is exclusively an API provider for ChatGPT"],"correct":1,"why":"Hugging Face is an AI development ecosystem; ChatGPT is an AI conversational application."},
+{"setup":"","q":"A language model receives a paragraph but cannot directly process ordinary human-readable text. Which component converts the text into a model-compatible representation?","options":["Datasets","Spaces","Tokenizers","Inference Endpoints"],"correct":2,"why":"Tokenizers convert text into smaller units called tokens that AI models can process."},
+{"setup":"","q":"A developer wants to expose an AI model through a dedicated managed infrastructure for production applications. Which option is most suitable?","options":["Hugging Face Datasets","Inference Endpoints","Model Cards","Tokenizers"],"correct":1,"why":"Deployment makes the model available through an API using Spaces or Inference Endpoints; Inference Endpoints provide managed production infrastructure."},
+{"setup":"","q":"A model generates predictions for new employee feedback without undergoing any additional training. Which process is taking place?","options":["Fine-tuning","Inference","Quantization","Dataset labelling"],"correct":1,"why":"Inference is using an already-trained model to generate predictions from new input."},
+{"setup":"","q":"An AI model has high accuracy on general datasets but performs poorly on technical documents containing organisation-specific terminology. Which explanation is most relevant?","options":["The model necessarily has too many parameters","The model's training data may not represent the target domain sufficiently","The Hub cannot host domain-specific models","Tokenization eliminates the need for domain-specific knowledge"],"correct":1,"why":"Pre-trained models learn from their training data; if that data does not cover the target domain, performance drops."},
+{"setup":"","q":"Which Hugging Face component would be most useful for building an interactive demonstration of an image classification model?","options":["Spaces","Datasets","Tokenizers","PEFT"],"correct":0,"why":"Spaces is the platform to build and host interactive AI applications and demos."},
+{"setup":"","q":"A company wants to check whether its sentiment model is correctly identifying positive feedback. Which evaluation approach is most appropriate?","options":["Compare model predictions with manually labelled feedback","Increase the number of tokens in every input","Upload the model to Spaces","Convert the model into embeddings"],"correct":0,"why":"Evaluation checks accuracy and reliability of predictions against known labels using appropriate metrics."},
+{"setup":"","q":"A developer reduces model weight precision from 32-bit to 16-bit to reduce memory consumption. Which technique is being used?","options":["Fine-tuning","Inference","Quantization","RAG"],"correct":2,"why":"Quantization reduces the numerical precision of model weights to improve memory efficiency."},
+{"setup":"","q":"An organisation wants its AI assistant to answer questions using internal SOPs without relying exclusively on information learned during model training. Which approach is most suitable?","options":["Traditional text classification","RAG","Quantization","Training a tokenizer"],"correct":1,"why":"RAG retrieves relevant information from external documents before the model generates an answer."},
+{"setup":"","q":"In a RAG implementation, why are document embeddings generated?","options":["To convert documents into executable code","To represent document meaning numerically for semantic retrieval","To permanently fine-tune the language model","To replace the need for a vector database"],"correct":1,"why":"Embeddings are numerical representations that capture semantic meaning and are used in semantic search."},
+{"setup":"","q":"A developer wants to evaluate a model's suitability before integrating it into a commercial application. Which information should be checked first?","options":["Only the model's download count","Only the model's file size","Model Card, intended use, limitations and licence","Only the programming language used to develop it"],"correct":2,"why":"Model licences, limitations and usage restrictions must be reviewed before business integration."},
+{"setup":"","q":"Which statement correctly differentiates a pre-trained model from a model trained from scratch?","options":["A pre-trained model always guarantees higher accuracy","A pre-trained model starts with previously learned parameters","A model trained from scratch never requires datasets","A pre-trained model cannot be fine-tuned"],"correct":1,"why":"A pre-trained model has already learned patterns from existing training data and can be reused."},
+{"setup":"","q":"A company has labelled feedback data and wants to adapt an existing sentiment model while updating only a small number of additional parameters. Which combination is most relevant?","options":["Spaces and Gradio","PEFT and LoRA","Datasets and Tokenizers only","RAG and Quantization"],"correct":1,"why":"PEFT and LoRA are parameter-efficient fine-tuning techniques that update only a small number of additional parameters."},
+{"setup":"","q":"Which option best explains why Hugging Face Transformers is important in AI development?","options":["It provides a central database for storing all company documents","It provides tools and interfaces to load, use and fine-tune transformer models","It replaces all model evaluation techniques","It is exclusively used to host interactive websites"],"correct":1,"why":"Transformers is the library used to load, run and fine-tune pre-trained AI models."},
+{"setup":"","q":"An organisation wants to translate English documents into Hindi. What should be the most important consideration while selecting a Hugging Face model?","options":["Whether the model has the largest download count","Whether the model supports the required languages and translation task","Whether the model is hosted in Spaces","Whether the dataset contains only English text"],"correct":1,"why":"Model selection requires evaluating fit for the task and languages, not popularity alone."},
+{"setup":"","q":"Which statement about Hugging Face's open-source ecosystem is most accurate?","options":["Every model hosted on Hugging Face is automatically free for commercial use","All models have identical licences and usage restrictions","Model availability does not remove the need to review individual licences and usage conditions","Private models cannot be hosted on Hugging Face"],"correct":2,"why":"Licensing and usage restrictions vary and must be reviewed before business integration."},
+{"setup":"","q":"A developer wants to build a semantic search system over thousands of internal documents. Which Hugging Face capability is most directly useful for creating vector representations of the documents?","options":["Sentence Transformers","Gradio","Spaces","Inference Endpoints"],"correct":0,"why":"Sentence Transformers produce embeddings, the numerical representations used for semantic search."},
+{"setup":"","q":"Which sequence represents the most appropriate end-to-end workflow for building a domain-specific AI application?","options":["Deploy → Select model → Evaluate → Identify use case → Fine-tune","Identify use case → Select model → Load model → Inference → Evaluate → Fine-tune if needed → Deploy","Fine-tune → Quantize → Identify use case → Select dataset → Deploy","Select Spaces → Generate tokens → Deploy → Train from scratch"],"correct":1,"why":"This matches the seven-step workflow in the article, from identifying the use case through to deployment."}
+];
+const $=id=>document.getElementById(id);
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+let round=[],pos=0;
+let usedQuestions=new Set();
+function start(){
+ let available=bank.map((_,i)=>i).filter(i=>!usedQuestions.has(i));
+ if(available.length<4){usedQuestions.clear();available=bank.map((_,i)=>i)}
+ const selected=shuffle(available).slice(0,4);
+ selected.forEach(id=>usedQuestions.add(id));
+ round=selected.map(id=>({id,order:shuffle([0,1,2,3]),choice:null,revealed:false,show:false}));
+ pos=0;
+ $('prev').hidden=false;$('end').hidden=true;$('play').hidden=false;
+ draw();
+}
+function score(){return round.filter(r=>r.choice===bank[r.id].correct).length}
+function draw(focus=false){
+ const r=round[pos],item=bank[r.id];
+ $('setup').textContent=item.setup;$('question').textContent=item.q;
+ $('kind').textContent=score()+' correct · Goal 3';$('counter').textContent='Question '+(pos+1)+' / '+round.length;
+ document.querySelector('.track').innerHTML=round.map((_,i)=>'<i class="'+(i===pos?'current':i<pos?'done':'')+'"></i>').join('');
+ const locked=r.choice!==null;
+ $('options').replaceChildren();
+ r.order.forEach((choice,i)=>{
+  const btn=document.createElement('button'),letter=document.createElement('b');
+  letter.textContent='ABCD'[i];btn.append(letter,document.createTextNode(item.options[choice]));btn.disabled=locked;
+  if(locked&&choice===item.correct)btn.className='right';
+  else if(r.choice===choice)btn.className='wrong';
+  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;draw();showResultIfComplete()};
+  $('options').append(btn);
+ });
+ $('feedback').textContent=r.choice===bank[r.id].correct
+  ?'Correct! +1 point. '+item.why
+  :r.choice!==null
+   ?'Incorrect. Correct answer: '+ 'ABCD'[r.order.indexOf(item.correct)]+'. '+item.why
+   :'Choose one answer.';
+ $('next').hidden=pos===round.length-1;$('prev').hidden=false;
+ $('prev').disabled=pos===0;$('next').disabled=!locked;
+ $('next').textContent=pos===round.length-1?'Finish ✓':'Next →';
+ if(focus){$('question').focus({preventScroll:true});$('play').scrollIntoView({block:'start'})}
+}
+$('prev').onclick=()=>{if(pos){pos--;draw(true)}};
+function showResultIfComplete(){
+ if(!$('end').hidden||!round.every(item=>item.choice!==null))return;
+ const correct=score();
+ $('finish').textContent=correct>=3?'Congratulations, you have cracked this booth!':'You did not pass this booth.';
+ $('summary').textContent=correct+' of '+round.length+' correct.';
+ $('end').hidden=false;$('next').hidden=true;$('prev').hidden=true;
+ $('finish').focus();
+}
+$('next').onclick=()=>{
+ if(pos<round.length-1){pos++;draw(true)}
+ else if(pos===round.length-1&&round.every(item=>item.choice!==null))showResultIfComplete();
+};
+$('again').onclick=()=>{
+ $('end').hidden=true;$('play').hidden=true;$('reading').hidden=false;$('begin').hidden=false;
+ window.scrollTo(0,0);$('reading').focus({preventScroll:true});
+};
+const c=document.querySelector('canvas').getContext('2d');
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
+// Pixel-art terminal sticker with a smiling screen and a stepped drop shadow.
+box(21,27,69,48,'#483364');box(15,20,69,48,'#251e37');box(10,25,79,38,'#251e37');box(15,25,69,38,'#dcf89d');box(19,29,61,29,'#312742');box(30,35,5,8,'#dcf89d');box(61,35,5,8,'#dcf89d');box(41,46,4,4,'#dcf89d');box(55,46,4,4,'#dcf89d');box(45,50,10,3,'#dcf89d');box(31,45,5,3,'#e5a3d4');box(64,45,5,3,'#e5a3d4');box(44,68,12,6,'#251e37');box(34,74,32,5,'#251e37');star(3,4,4,'#fff6dc');star(85,7,3,'#392852');star(92,66,3,'#fff6dc');
+start();
+$('begin').onclick=()=>{
+ $('reading').hidden=true;$('begin').hidden=true;$('play').hidden=false;
+ start();$('play').scrollIntoView({block:'start'});
+};
+</script>
+</body>
+</html>

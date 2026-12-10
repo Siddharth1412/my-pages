@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Context Protocol (MCP) | RapidX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211e31;background-color:#f6f3eb;background-image:radial-gradient(#c9c3bc .8px,transparent 1px);background-size:12px 12px;font:16px "Trebuchet MS",Arial,sans-serif}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,54px) 20px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#b9a4fa;border:2px solid;border-radius:22px;padding:32px clamp(22px,4vw,52px);box-shadow:5px 5px #262134;min-height:190px;display:flex;align-items:center}.hero:after{content:'';position:absolute;right:-40px;inset-block:-140px;width:40%;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 16px,#9e87de 17px 18px);transform:rotate(-20deg)}h1{font:900 clamp(35px,5vw,70px)/.99 Arial,sans-serif;letter-spacing:-.066em;margin:0;max-width:74%}h1 em{font-style:normal;color:#38216f}canvas{width:23%;max-width:184px;image-rendering:pixelated;position:absolute;right:5%;transform:rotate(6deg)}.panel{margin-top:23px;background:#fffdf7;border:2px solid;border-radius:19px;box-shadow:5px 5px #262134;padding:clamp(20px,3vw,38px)}.meta,.actions,.pnav{display:flex;align-items:center;gap:12px}.meta{justify-content:space-between}.pill,.count,label,h3{font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}.pill{padding:7px 11px;border:1.5px solid;border-radius:6px;background:#e1f6a0}.track{display:flex;gap:4px;margin:15px 0 24px}.track i{height:5px;flex:1;border-radius:2px;background:#e5e0e9}.track .done{background:#8160c7}.track .current{background:#302244}h2{font:700 clamp(20px,2.2vw,29px)/1.32 Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px;white-space:pre-line}.setup{white-space:pre-line;font-size:17px;line-height:1.55;margin-bottom:14px}.setup:empty{display:none}label{display:block;margin:8px 0}.actions{justify-content:space-between;flex-wrap:wrap;margin-top:18px}textarea{resize:vertical;width:100%;min-height:83px;background:#f6f3fc;border:1.5px solid #9f94ad;border-radius:10px;padding:14px;font:inherit;color:inherit}button{cursor:pointer;font:700 15px inherit;font-family:inherit;font-size:15px;font-weight:bold;background:#fffdf7;color:inherit;border:1.5px solid;border-radius:9px;padding:12px 16px}button:hover:enabled{transform:translateY(-1px)}button:disabled{opacity:.35;cursor:default}button:focus-visible,textarea:focus-visible{outline:3px solid #713ad0;outline-offset:3px}#next,#again{background:#30263e;color:white}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border:1px solid #adc08e}#end{text-align:center;padding:48px 20px}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 13px}.hero{min-height:144px;padding:23px 18px}h1{max-width:79%;font-size:37px}canvas{right:2%;width:18%}.panel{padding:18px 15px}.pnav{gap:5px}button{padding:10px}.count{font-size:10px}.actions{gap:8px}}
+#options{display:grid;gap:9px}#options button{text-align:left;display:flex;align-items:center;gap:12px;background:#f7f3ff;font-weight:500;line-height:1.4}#options b{background:#e6dafc;border-radius:5px;padding:4px 8px}#options button:disabled{opacity:1}#options .right{background:#e3f4b9}#options .wrong{background:#ffe1e4}#feedback{font-size:14px}dialog{max-width:min(440px,88vw);padding:32px;text-align:center;border:2px solid;border-radius:20px;background:#e2f5a8;color:#30263e;box-shadow:7px 7px #30263e}dialog::backdrop{background:#241832aa}.spark{font-size:38px;color:#7153b7;margin-bottom:10px}#reading{max-width:78ch;margin-inline:auto}#reading p{line-height:1.55}#reading h3{font:700 19px/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:22px 0 4px}#reading h3+p{margin-top:5px}#reading a{color:#513686}#reading footer{border-top:1px solid #c8bce0;margin-top:22px}#begin{background:#30263e;color:white}button{min-height:44px}@media(max-width:600px){#begin{width:100%}.actions{display:grid;grid-template-columns:1fr}.pnav{display:grid;grid-template-columns:1fr 1fr}#options button{font-size:16px;line-height:1.45}.panel{overflow-wrap:anywhere}dialog{margin:auto}} #reading{max-width:100%;margin:20px auto 0}#reading img{display:block;width:100%;height:auto;background:white;margin-bottom:10px;border:1px solid #b7aeca;border-radius:8px}#reading a{display:inline-flex;align-items:center;min-height:44px} @media(max-width:600px){#reading{margin-left:-8px;margin-right:-8px;max-width:none}} 
+#reading{max-width:82ch;margin:20px auto 0;padding:0 2px}
+#reading .lead{font:700 clamp(20px,2.5vw,27px)/1.4 Arial,sans-serif;color:#38216f}
+#reading h2{margin-top:30px;margin-bottom:10px;color:#38216f}
+#reading h3{margin-top:19px}
+#reading p,#reading li{line-height:1.65}
+#reading ol,#reading ul{padding-left:24px}
+#reading li{margin:8px 0}
+#reading blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid #8160c7;background:#f3eefc;border-radius:8px;font-weight:700;color:#38216f}
+#begin{margin:20px 0 5px}
+@media(max-width:600px){#reading{margin-left:0;margin-right:0;max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Explore<br><em>Model Context Protocol</em></h1><canvas aria-hidden="true" width="104" height="88"></canvas></header>
+<article aria-label="Model Context Protocol learning content" id="reading" tabindex="-1">
+<div class="intro-copy">
+<p class="lead">What is the Model Context Protocol (MCP)?</p>
+<p>MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.</p>
+<p>Using MCP, AI applications like Claude or ChatGPT can connect to <strong>data sources</strong> (e.g. local files, databases), <strong>tools</strong> (e.g. search engines, calculators) and <strong>workflows</strong> (e.g. specialized prompts)—enabling them to access key information and perform tasks.</p>
+<blockquote>Think of MCP like a USB-C port for AI applications. Just as USB-C provides a standardized way to connect electronic devices, MCP provides a standardized way to connect AI applications to external systems.</blockquote>
+<p>MCP sits as a standardized protocol between AI applications (chat interfaces, IDEs and code editors, and other AI applications) and data sources and tools (data and file systems, development tools, and productivity tools), with information flowing both ways.</p>
+</div>
+<h2>What can MCP enable?</h2>
+<ul>
+<li>Agents can access your Google Calendar and Notion, acting as a more personalized AI assistant.</li>
+<li>Claude Code can generate an entire web app using a Figma design.</li>
+<li>Enterprise chatbots can connect to multiple databases across an organization, empowering users to analyze data using chat.</li>
+<li>AI models can create 3D designs on Blender and print them out using a 3D printer.</li>
+</ul>
+<h2>Why does MCP matter?</h2>
+<p>Depending on where you sit in the ecosystem, MCP can have a range of benefits.</p>
+<h3>Developers</h3>
+<p>MCP reduces development time and complexity when building, or integrating with, an AI application or agent.</p>
+<h3>AI applications or agents</h3>
+<p>MCP gives them access to an ecosystem of data sources, tools and apps, which enhances their capabilities and improves the end-user experience.</p>
+<h3>End-users</h3>
+<p>MCP results in more capable AI applications or agents that can access user data and take actions on the user's behalf when necessary.</p>
+<h2>Broad ecosystem support</h2>
+<p>MCP is an open protocol supported across a wide range of clients and servers. AI assistants like Claude and ChatGPT, development tools like Visual Studio Code, Cursor, MCPJam, and many others all support MCP—making it easy to build once and integrate everywhere.</p>
+<h2>Start Building</h2>
+<ul>
+<li><strong>Build servers</strong> — Create MCP servers to expose your data and tools.</li>
+<li><strong>Build clients</strong> — Develop applications that connect to MCP servers.</li>
+<li><strong>Build MCP Apps</strong> — Build interactive apps that run inside AI clients.</li>
+</ul>
+<h2>Learn more</h2>
+<ul>
+<li><strong>Architecture</strong> — Learn the core concepts and architecture of MCP.</li>
+<li><strong>Security</strong> — Understand the security considerations and best practices for MCP.</li>
+</ul>
+<h2>Community</h2>
+<ul>
+<li><strong>Contributing</strong> — Learn how to get involved and contribute to MCP.</li>
+</ul>
+</article>
+<button id="begin" type="button">Start the challenge →</button>
+<section class="panel" hidden="" id="play"><div class="meta"><span class="pill" id="kind"></span><span class="count" id="counter"></span></div><div aria-hidden="true" class="track"></div><div class="setup" id="setup"></div><h2 id="question" tabindex="-1"></h2><div aria-labelledby="question" id="options" role="group"></div><p id="feedback" role="status"></p><div class="actions"><div class="pnav"><button aria-label="Previous question" id="prev">← Back</button><button id="next"></button></div></div></section>
+<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p><button id="again">Back to content ↻</button></section>
+</main>
+<script>
+const bank=[
+{"setup":"Set 1","q":"A museum wants assistants in several products to query its exhibit catalogue. Which deliverable best supports reuse across compatible products?","options":["An MCP server exposing the catalogue's search capability.","An MCP client that can read catalogues exposed by other museums.","An interactive catalogue screen built exclusively for one assistant.","A separate search prompt copied into each assistant."],"correct":0,"why":"Servers expose your data and tools; build once and integrate everywhere across compatible clients."},
+{"setup":"Set 1","q":"An assistant consults a stock ledger, calculates a reorder quantity and applies a reusable purchasing prompt. How do these map to the article's categories, in order?","options":["Workflow, tool, data source.","Tool, data source, workflow.","Data source, workflow, tool.","Data source, tool, workflow."],"correct":3,"why":"A ledger is a data source, a calculation is a tool, and a specialized prompt is a workflow."},
+{"setup":"Set 1","q":"A project lead cites the USB-C analogy when budgeting for integration. Which expectation does the analogy support?","options":["Compatible systems can use a common connection standard.","Using the standard moves the external records into the model.","Every connected system exposes the same operations.","Every compatible assistant already has access to the project's records."],"correct":0,"why":"USB-C provides a standardized way to connect devices; MCP provides a standardized way to connect AI applications to external systems."},
+{"setup":"Set 1","q":"An analyst asks a chatbot to compare orders held in two company databases. Which feature most closely matches the enterprise example?","options":["The chatbot must first convert both databases into one prompt template.","Each database must supply its own user-facing chatbot.","The chatbot can consult multiple databases for analysis through chat.","The analyst must merge both databases before a chatbot can be connected."],"correct":2,"why":"Enterprise chatbots can connect to multiple databases across an organization, letting users analyze data using chat."},
+{"setup":"Set 2","q":"A team has a Figma design and wants a working web app. Which assignment matches the article's example?","options":["Claude Code builds a Figma database that serves as the finished app.","Claude Code uses the design as input and generates the app.","Figma uses a web app as input and generates Claude Code.","Figma and Claude Code act as two databases for a third tool to query."],"correct":1,"why":"The article says Claude Code can generate an entire web app using a Figma design."},
+{"setup":"Set 2","q":"An equipment supplier already exposes a catalogue through MCP. You own an existing AI assistant and want it to connect to that server. Which building guide fits your task?","options":["Build clients.","Build servers.","Build MCP Apps.","Community."],"correct":0,"why":"Build clients: develop applications that connect to MCP servers."},
+{"setup":"Set 2","q":"A product owner measures three changes. Which one most directly captures the developer benefit identified in the article?","options":["Engineering effort required to integrate another compatible service.","Number of appointments the assistant books for an employee.","Number of applications an agent can access after integration.","Number of databases an analyst consults through chat."],"correct":0,"why":"For developers, MCP reduces development time and complexity when building or integrating."},
+{"setup":"Set 2","q":"An engineer says an MCP connection can only bring information into a chat. Which example from the reading most directly challenges that claim?","options":["Reading events from a calendar into a chat.","Using a specialised prompt as workflow context.","Creating a design in Blender and sending it to a 3D printer.","Looking up a record in a second enterprise database."],"correct":2,"why":"The Blender and 3D printer example shows MCP taking actions in external systems, not only reading information."},
+{"setup":"Set 3","q":"An assistant has a user's calendar. A brief for tomorrow's meeting also needs notes stored in Notion. Which design most closely follows the personal-assistant example?","options":["Expose the calendar twice, once for schedules and once for missing notes.","Use a meeting-summary prompt as the source of the current Notion records.","Treat the calendar connection as proof that Notion is already accessible.","Connect the assistant to both systems so it can use schedules and notes together."],"correct":3,"why":"The article's example has agents accessing both Google Calendar and Notion to act as a more personalized assistant."},
+{"setup":"Set 3","q":"One team owns a test-results database. A second team owns an editor assistant that should query it. Which pairing assigns the MCP roles correctly?","options":["Both teams build servers and rely on the editor to query them without a client.","Database team builds a client. Editor team exposes the database as its server.","Database team exposes a server. Editor team builds a client connection.","Both teams build clients and rely on the database to discover them."],"correct":2,"why":"Servers expose data and tools; clients are the applications that connect to servers."},
+{"setup":"Set 3","q":"A product team needs an interactive approval form that runs inside an AI client. Which starting point in the reading matches that deliverable?","options":["Build MCP Apps.","Specification index.","Build clients.","Build servers."],"correct":0,"why":"Build MCP Apps: build interactive apps that run inside AI clients."},
+{"setup":"Set 3","q":"A procurement lead sees both coding editors and chat assistants listed as MCP supporters. What does that evidence establish?","options":["Every listed application ships with the same external tools.","The standard spans different kinds of AI applications.","Every listed editor can access a user's chat history.","Only products listed in the introduction can implement the protocol."],"correct":1,"why":"MCP is an open protocol supported across AI assistants, development tools and many others: different kinds of AI applications."},
+{"setup":"Set 4","q":"A lab assistant can retrieve a saved measurement but cannot calculate a new average. Which addition matches the missing capability in the article's classification?","options":["A connection to the same database under another name.","A calculator exposed as a tool.","A prompt template containing the title of the measurement.","A second copy of the saved measurement."],"correct":1,"why":"Calculators are the article's example of a tool; retrieving a saved value is a data-source capability."},
+{"setup":"Set 4","q":"A team builds a database integration once. Its agent can now query a new source, and analysts can ask it questions directly. Which outcome specifically describes the agent's benefit?","options":["Analysts can ask questions in their usual interface.","The team spent less time developing integrations.","The database owner can publish its own documentation.","Its accessible set of data sources has expanded."],"correct":3,"why":"For AI applications or agents, MCP gives access to an ecosystem of data sources, tools and apps."},
+{"setup":"Set 4","q":"A project manager proposes that MCP move all records into a central store. Which diagram would most closely match the introduction instead?","options":["AI application copying each source into a common database before connecting.","Users sending prompts to external tools, with no AI application involved.","AI application connected through MCP to external systems, with information flowing both ways.","External systems sending one-way training updates into a central model."],"correct":2,"why":"MCP is a standardized protocol between AI applications and external systems, with information flowing both ways."},
+{"setup":"Set 4","q":"A new hire must learn how MCP components fit together. A reviewer needs guidance on connecting a private service safely. Which two follow-up sections should they open, respectively?","options":["Architecture, then Security.","Build servers, then Community.","Security, then Build clients.","Build MCP Apps, then Architecture."],"correct":0,"why":"Architecture covers core concepts and how components fit together; Security covers considerations and best practices."},
+{"setup":"Set 5","q":"A team pilots a chat assistant and a code editor against the same compatible service. What finding would best demonstrate the value of the open standard?","options":["Both applications can use the service's published interface.","Both applications generate identical answers to every question.","Both applications use the same underlying language model.","Both applications present the service through identical screens."],"correct":0,"why":"The open standard lets you build once and integrate everywhere: different clients can connect to the same service."},
+{"setup":"Set 5","q":"An assistant must use a saved inspection checklist as a reusable prompt, then look up a machine's service history. Which pairing follows the article's categories?","options":["Data source for the checklist and tool for the history record itself.","Workflow for both because both contribute to the same task.","Workflow for the checklist and data source for the history.","Tool for the checklist and workflow for the history."],"correct":2,"why":"Specialized prompts are workflows; stored records such as a service history are data sources."},
+{"setup":"Set 5","q":"A support assistant can read a customer record. Its owner now wants it to book an appointment when asked. Which change most directly enables that action?","options":["Add a second read-only copy of the appointment calendar.","Expose a callable booking operation through a connected service.","Give the assistant an example of a successful booking confirmation.","Add a prompt that describes how a human books appointments."],"correct":1,"why":"MCP lets assistants take actions on the user's behalf through connected tools, not only read data."},
+{"setup":"Set 5","q":"A vendor says that because its product supports MCP, it can already analyse your company's finance databases. Which question tests the missing premise?","options":["Does the product use the same language model as the database team?","Has the vendor reproduced the database screens inside the chat interface?","Has the company converted its finance records into reusable prompts?","Which connected server actually exposes the finance data to this application?"],"correct":3,"why":"Supporting the protocol is not enough; a server must actually expose the data for a client to connect to it."}
+];
+const $=id=>document.getElementById(id);
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+let round=[],pos=0;
+let usedQuestions=new Set();
+function start(){
+ let available=bank.map((_,i)=>i).filter(i=>!usedQuestions.has(i));
+ if(available.length<4){usedQuestions.clear();available=bank.map((_,i)=>i)}
+ const selected=shuffle(available).slice(0,4);
+ selected.forEach(id=>usedQuestions.add(id));
+ round=selected.map(id=>({id,order:shuffle([0,1,2,3]),choice:null,revealed:false,show:false}));
+ pos=0;
+ $('prev').hidden=false;$('end').hidden=true;$('play').hidden=false;
+ draw();
+}
+function score(){return round.filter(r=>r.choice===bank[r.id].correct).length}
+function draw(focus=false){
+ const r=round[pos],item=bank[r.id];
+ $('setup').textContent=item.setup;$('question').textContent=item.q;
+ $('kind').textContent=score()+' correct · Goal 3';$('counter').textContent='Question '+(pos+1)+' / '+round.length;
+ document.querySelector('.track').innerHTML=round.map((_,i)=>'<i class="'+(i===pos?'current':i<pos?'done':'')+'"></i>').join('');
+ const locked=r.choice!==null;
+ $('options').replaceChildren();
+ r.order.forEach((choice,i)=>{
+  const btn=document.createElement('button'),letter=document.createElement('b');
+  letter.textContent='ABCD'[i];btn.append(letter,document.createTextNode(item.options[choice]));btn.disabled=locked;
+  if(locked&&choice===item.correct)btn.className='right';
+  else if(r.choice===choice)btn.className='wrong';
+  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;draw();showResultIfComplete()};
+  $('options').append(btn);
+ });
+ $('feedback').textContent=r.choice===bank[r.id].correct
+  ?'Correct! +1 point. '+item.why
+  :r.choice!==null
+   ?'Incorrect. Correct answer: '+ 'ABCD'[r.order.indexOf(item.correct)]+'. '+item.why
+   :'Choose one answer.';
+ $('next').hidden=pos===round.length-1;$('prev').hidden=false;
+ $('prev').disabled=pos===0;$('next').disabled=!locked;
+ $('next').textContent=pos===round.length-1?'Finish ✓':'Next →';
+ if(focus){$('question').focus({preventScroll:true});$('play').scrollIntoView({block:'start'})}
+}
+$('prev').onclick=()=>{if(pos){pos--;draw(true)}};
+function showResultIfComplete(){
+ if(!$('end').hidden||!round.every(item=>item.choice!==null))return;
+ const correct=score();
+ $('finish').textContent=correct>=3?'Congratulations, you have cracked this booth!':'You did not pass this booth.';
+ $('summary').textContent=correct+' of '+round.length+' correct.';
+ $('end').hidden=false;$('next').hidden=true;$('prev').hidden=true;
+ $('finish').focus();
+}
+$('next').onclick=()=>{
+ if(pos<round.length-1){pos++;draw(true)}
+ else if(pos===round.length-1&&round.every(item=>item.choice!==null))showResultIfComplete();
+};
+$('again').onclick=()=>{
+ $('end').hidden=true;$('play').hidden=true;$('reading').hidden=false;$('begin').hidden=false;
+ window.scrollTo(0,0);$('reading').focus({preventScroll:true});
+};
+const c=document.querySelector('canvas').getContext('2d');
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
+// Pixel-art terminal sticker with a smiling screen and a stepped drop shadow.
+box(21,27,69,48,'#483364');box(15,20,69,48,'#251e37');box(10,25,79,38,'#251e37');box(15,25,69,38,'#dcf89d');box(19,29,61,29,'#312742');box(30,35,5,8,'#dcf89d');box(61,35,5,8,'#dcf89d');box(41,46,4,4,'#dcf89d');box(55,46,4,4,'#dcf89d');box(45,50,10,3,'#dcf89d');box(31,45,5,3,'#e5a3d4');box(64,45,5,3,'#e5a3d4');box(44,68,12,6,'#251e37');box(34,74,32,5,'#251e37');star(3,4,4,'#fff6dc');star(85,7,3,'#392852');star(92,66,3,'#fff6dc');
+start();
+$('begin').onclick=()=>{
+ $('reading').hidden=true;$('begin').hidden=true;$('play').hidden=false;
+ start();$('play').scrollIntoView({block:'start'});
+};
+</script>
+</body>
+</html>
