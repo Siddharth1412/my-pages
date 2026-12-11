@@ -1,4 +1,4 @@
-\<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -156,15 +156,14 @@ function shuffle(array){
  for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
  return result;
 }
+const KEY='fde_quiz_attempt_v1';
 let round=[],pos=0;
-let usedQuestions=new Set();
+function save(){try{localStorage.setItem(KEY,JSON.stringify({round,pos}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 function start(){
- let available=bank.map((_,i)=>i).filter(i=>!usedQuestions.has(i));
- if(available.length<4){usedQuestions.clear();available=bank.map((_,i)=>i)}
- const selected=shuffle(available).slice(0,4);
- selected.forEach(id=>usedQuestions.add(id));
+ const selected=shuffle(bank.map((_,i)=>i)).slice(0,4);
  round=selected.map(id=>({id,order:shuffle([0,1,2,3]),choice:null}));
- pos=0;
+ pos=0;save();
  $('prev').hidden=false;$('end').hidden=true;$('play').hidden=false;
  draw();
 }
@@ -186,7 +185,7 @@ function draw(focus=false){
   btn.disabled=locked;
   if(locked&&choice===item.correct)btn.className='right';
   else if(r.choice===choice)btn.className='wrong';
-  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;draw();showResultIfComplete()};
+  btn.onclick=()=>{if(r.choice!==null)return;r.choice=choice;save();draw();showResultIfComplete()};
   $('options').append(btn);
  });
  $('feedback').textContent=r.choice===item.correct
@@ -201,18 +200,17 @@ function draw(focus=false){
  $('next').textContent=last?'Finish ✓':'Next →';
  if(focus){$('question').focus({preventScroll:true});$('play').scrollIntoView({block:'start'})}
 }
-function showResultIfComplete(){
+function showResultIfComplete(quiet){
  if(!$('end').hidden||!allAnswered())return;
  const correct=score();
  $('finish').textContent=correct>=3?'Congratulations, you have cracked this booth!':'You did not pass this booth.';
  $('summary').textContent=correct+' of '+round.length+' correct.';
  $('end').hidden=false;$('next').hidden=true;$('prev').hidden=true;
- $('end').scrollIntoView({block:'nearest'});
- $('finish').focus({preventScroll:true});
+ if(!quiet){$('end').scrollIntoView({block:'nearest'});$('finish').focus({preventScroll:true})}
 }
-$('prev').onclick=()=>{if(pos){pos--;draw(true)}};
+$('prev').onclick=()=>{if(pos){pos--;save();draw(true)}};
 $('next').onclick=()=>{
- if(pos<round.length-1){pos++;draw(true)}
+ if(pos<round.length-1){pos++;save();draw(true)}
  else showResultIfComplete();
 };
 /* Everything stays on one page: the article remains visible above the quiz. */
@@ -222,6 +220,19 @@ $('begin').onclick=()=>{
  $('play').scrollIntoView({behavior:'smooth',block:'start'});
  $('question').focus({preventScroll:true});
 };
+// One attempt only: if an attempt exists on this browser, resume it instead of restarting.
+(function(){
+ const saved=load();
+ if(saved&&Array.isArray(saved.round)&&saved.round.length){
+  round=saved.round;pos=Math.min(saved.pos||0,round.length-1);
+  $('begin').hidden=true;$('end').hidden=true;$('play').hidden=false;
+  draw();
+  if(allAnswered()){
+   showResultIfComplete(true);
+   $('summary').textContent+=' You have already completed this quiz. Only one attempt is allowed.';
+  }
+ }
+})();
 const c=document.querySelector('canvas').getContext('2d');
 function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
