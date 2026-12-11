@@ -96,7 +96,7 @@
 </article>
 <button id="begin" type="button">Start the challenge →</button>
 <section class="panel" hidden="" id="play"><div class="meta"><span class="pill" id="kind"></span><span class="count" id="counter"></span></div><div aria-hidden="true" class="track"></div><div class="setup" id="setup"></div><h2 id="question" tabindex="-1"></h2><div aria-labelledby="question" id="options" role="group"></div><p id="feedback" role="status"></p><div class="actions"><div class="pnav"><button aria-label="Previous question" id="prev">← Back</button><button id="next"></button></div></div></section>
-<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p><button id="again">Back to content ↻</button></section>
+<section class="panel" hidden="" id="end"><h2 id="finish" tabindex="-1">Round complete!</h2><p id="summary"></p></section>
 </main>
 <script>
 const bank=[
@@ -178,10 +178,7 @@ $('next').onclick=()=>{
  if(pos<round.length-1){pos++;draw(true)}
  else if(pos===round.length-1&&round.every(item=>item.choice!==null))showResultIfComplete();
 };
-$('again').onclick=()=>{
- $('end').hidden=true;$('play').hidden=true;$('reading').hidden=false;$('begin').hidden=false;
- window.scrollTo(0,0);$('reading').focus({preventScroll:true});
-};
+
 const c=document.querySelector('canvas').getContext('2d');
 function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function star(x,y,size,color){box(x+size,y,size,size*3,color);box(x,y+size,size*3,size,color)}
